@@ -48,10 +48,12 @@ public class Print {
         System.out.print("\n");
         System.out.print("\tMENU SUCURSALES:\n");
         System.out.print("------------------------------------------\n");
-        System.out.print("\t1. Opción 1\n");
-        System.out.print("\t2. Opción 2\n");
-        System.out.print("\t3. Opción 3\n");
-        System.out.print("\t4. Regresar al menú principal\n\n");
+        System.out.print("\t1. Añadir sucursal\n");
+        System.out.print("\t2. Modificar sucursal\n");
+        System.out.print("\t3. Eliminar sucursal\n");
+        System.out.print("\t4. Ver una sucursal\n");
+        System.out.print("\t5. Ver todas las sucursales\n");
+        System.out.print("\t6. Regresar al menú principal\n\n");
 
         System.out.print("\tPor favor, seleccione una opción: ");
     }

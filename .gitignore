@@ -1,0 +1,40 @@
+# Compilación Java y binarios
+*.class
+*.jar
+*.war
+bin/
+build/
+out/
+target/
+
+# IDEs y editores
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.idea/
+*.iml
+.metadata/
+nbproject/private/
+
+# Temporales de LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+
+# Mantener archivos fuente de LaTeX y PDF final
+!*.tex
+!*.pdf
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Archivos de configuración de disco
+*.ini

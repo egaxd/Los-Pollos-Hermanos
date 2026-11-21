@@ -19,6 +19,16 @@ public abstract class Vehicle{
         System.out.println("ID: "+getID()+"  |  "+getModelo());
     }
 
+    public void showDetailedVehicle(){
+        showVehicle();
+        if(aviableInStorage){
+            System.out.println("\tSe encuentra disponible en el almacen");
+        }else{
+            System.out.println("\tNo se encuentra disponible en el almacen");
+        }
+        System.out.println("\tEl costo anual de mantenimiento es: "+getYearlyCostOfMaintenace());
+    }
+
     public String getID() {
         return ID;
     }

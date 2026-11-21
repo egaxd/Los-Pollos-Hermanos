@@ -67,18 +67,57 @@ public class Print {
 
         System.out.print("\tPor favor, seleccione una opción: ");
     }
-
+    // MENÚ SECRETO
     public static void secretMenu() {
-        System.out.print("\n");
-        System.out.print("\tMENU ESPECIAL:\n");
-        System.out.print("------------------------------------------\n");
-        System.out.print("\t1. Opción 1\n");
-        System.out.print("\t2. Opción 2\n");
-        System.out.print("\t3. Opción 3\n");
-        System.out.print("\t4. Regresar al menú principal\n\n");
+        final String RED = "\u001B[31m";
+        final String DARK_GRAY = "\u001B[90m";
+        final String RESET = "\u001B[0m";
 
-        System.out.print("\tPor favor, seleccione una opción: ");
+        System.out.print("\n");
+        System.out.print(DARK_GRAY + "▓▒░ [CONEXIÓN ENCRIPTADA // NIVEL OMEGA] ░▒▓\n" + RESET);
+        System.out.print(RED + "\t[!] M3NÚ_S0MBR4 :: 4CC3S0 R3STR1NG1D0 [!]\n" + RESET);
+        System.out.print(DARK_GRAY + "═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═\n" + RESET);
+        System.out.print("\t1. Opción 1\n");
+        System.out.print("\t2. Acceder al menú de ventas\n");
+        System.out.print("\t3. Regresar al menú principal\n\n");
+
+        System.out.print(RED + "\t>> Ingrese comando: " + RESET);
     }
+
+    public static void menuVentas(){
+        final String RED = "\u001B[31m";
+        final String DARK_GRAY = "\u001B[90m";
+        final String RESET = "\u001B[0m";
+
+        System.out.print("\n");
+        System.out.print(DARK_GRAY + "▓▒░ [REGISTRO CONTABLE NO OFICIAL] ░▒▓\n" + RESET);
+        System.out.print(RED + "\t[!] R3G1STR0_D3_V3NT4S_3SP3C14L3S [!]\n" + RESET);
+        System.out.print(DARK_GRAY + "═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═\n" + RESET);
+        System.out.print("\t1. Consultar todos los registros\n");
+        System.out.print("\t2. Registrar un nuevo día de venta\n");
+        System.out.print("\t3. Editar un registro\n");
+        System.out.print("\t4. Eliminar un registro\n");
+        System.out.print("\t5. Volver al menú\n\n");
+
+        System.out.print(RED + "\t>> Ingrese comando: " + RESET);
+    }
+
+    public static void menuInventarioEspecial() {
+    final String RED = "\u001B[31m";
+    final String DARK_GRAY = "\u001B[90m";
+    final String RESET = "\u001B[0m";
+
+    System.out.print("\n");
+    System.out.print(DARK_GRAY + "▓▒░ [BÓVEDA SUBTERRÁNEA // CARGA RESTRINGIDA] ░▒▓\n" + RESET);
+    System.out.print(RED + "\t[!] 1NV3NT4R10_D3_3SP3C14S [!]\n" + RESET);
+    System.out.print(DARK_GRAY + "═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═\n" + RESET);
+    System.out.print("\t1. Consultar kilogramos almacenados\n");
+    System.out.print("\t2. Registrar entrada o salida de mercancía\n");
+    System.out.print("\t3. Realizar ajuste de inventario\n");
+    System.out.print("\t4. Volver al menú anterior\n\n");
+
+    System.out.print(RED + "\t>> Ingrese comando: " + RESET);
+}
 
     public static void exit() {
         System.out.print("\n");

@@ -12,6 +12,15 @@ public class Truck extends Vehicle implements TransportVehicle{
         this.maxLoad = maxLoad;
         super(modelo);
     }
+    @Override 
+    public void showDetailedVehicle(){
+        super.showDetailedVehicle();
+        System.out.println("\tPuede cargar un total de "+getMaxLoad()+" [kg]");
+        if(canCrossToMexico){
+            System.out.println("\tTiene permiso para cruzar la frontera con México");
+        }
+        
+    }
     @Override
     public String generateID(){
         String aux;

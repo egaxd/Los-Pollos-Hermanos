@@ -19,19 +19,29 @@ public class Print {
 
         System.out.print("\tPor favor, seleccione una opción: ");
     }
-
+    // Vehicles prints
     public static void vehiculesMenu() {
         System.out.print("\n");
         System.out.print("\tMENU VEHÍCULOS:\n");
         System.out.print("------------------------------------------\n");
-        System.out.print("\t1. Opción 1\n");
-        System.out.print("\t2. Opción 2\n");
-        System.out.print("\t3. Opción 3\n");
-        System.out.print("\t4. Regresar al menú principal\n\n");
+        System.out.print("\t1. Agregar un nuevo vehículo\n");
+        System.out.print("\t2. Eliminar un vehículo\n");
+        System.out.print("\t3. Mostrar los vehículos almacenados\n");
+        System.out.print("\t4. Editar los datos de un vehículo\n");
+        System.out.print("\t5. Regresar al menú principal\n\n");
 
         System.out.print("\tPor favor, seleccione una opción: ");
     }
 
+    public static void showVehiclesTypes(boolean cancelar){
+        System.out.print("\tTipos de vehículos existentes\n");
+        System.out.print("\t1. De pasajeros | 2. Personal | 3. De carga \n");
+        if(cancelar){
+            System.out.println("4. Cancelar");
+        }
+        System.out.print("\tPor favor, seleccione una opción: ");
+    }
+//stores prints
     public static void storesMenu() {
         System.out.print("\n");
         System.out.print("\tMENU ALMACÉNES:\n");

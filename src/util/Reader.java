@@ -25,6 +25,41 @@ public class Reader {
         return num;
     }
 
+    public int readInt(boolean positivo){
+        if(positivo){
+            int num;
+            boolean approved=false;
+            do{
+                num = readInt();
+                approved=true;
+                if(num<0){
+                    System.out.print("\tPlease, introduce un número entero positivo: ");
+                    approved= false;
+                }
+            }while(!approved);
+            return num;
+        }
+        else return readInt();  
+    }
+
+    public int readInt(int lowLimitInclusive, int highLimitInclusive){
+        int num;
+        boolean approved=false;
+        do{
+            approved = true;
+            num = readInt();
+            if(num<lowLimitInclusive){
+                System.out.println("\tPlease, introduce un número mayor o igual a: "+lowLimitInclusive);
+                approved = false;
+            }
+            if(highLimitInclusive<num){
+                System.out.println("\tPlease, introduce un número menor o igual a: "+highLimitInclusive);
+                approved = false;
+            }
+        }while(!approved);
+        return num;
+    }
+
     public float readFloat(){
         String aux ;
         boolean notApproved=false;
@@ -63,15 +98,16 @@ public class Reader {
         return fecha;
     }
 
-    public static boolean confirmationReader() {
+    public boolean confirmationReader() {
         boolean isValid = false;
-        char c;
+        char c='.';
         do{
-            c = scan.nextLine().charAt(0);
-            if(c == 'y' || c == 'Y' || c == 'n' || c == 'N')
-                isValid = true;
-            else
-                System.out.print("\tError: Ingrese un carácter valido");
+            String aux = scan.nextLine();
+                if(!aux.isEmpty()){
+                    c = aux.charAt(0);
+                if(c == 'y' || c == 'Y' || c == 'n' || c == 'N') isValid = true;
+                }
+            if(!isValid)System.out.print("\tError: Ingrese un carácter valido: ");
         } while (!isValid);
 
         return c == 'Y' || c == 'y';

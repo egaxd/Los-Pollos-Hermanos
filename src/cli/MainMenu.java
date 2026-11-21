@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import model.vehicle.Vehicle;
+import model.secret.Log;
 import util.*;
 
 public class MainMenu {
@@ -14,7 +15,7 @@ public class MainMenu {
         boolean repeat = true;
        
         List <Vehicle> vehiculosAlmacenados = new ArrayList<>(); // necesario para el funcionamiento de Vehiculos
-
+        List <Log> secretLogs = new ArrayList<>();
         
         do{
             int option;
@@ -33,7 +34,7 @@ public class MainMenu {
                 case 3 -> {BranchesMenu.run();}
                 case 4 -> {repeat = false;
                     System.out.println("HASTA LUEGO");
-                }
+                } // RECORDAR ENVIAR secretLogs al llamar al menú secreto
             }
         }while(repeat);
         

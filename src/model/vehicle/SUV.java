@@ -14,6 +14,14 @@ public class SUV extends Vehicle implements PersonalVehicle{
         this.costOfTheVehicle = costOfTheVehicle;
         super(modelo);
     }
+    @Override 
+    public void showDetailedVehicle(){
+        super.showDetailedVehicle();
+        System.out.println("\tCuenta con "+getAmoutOfSeats()+" asientos");
+        System.out.println("\tLa velocidad máxima es: "+getMaxSpeed()+" [km/h]");
+        System.out.println("\tEl costo del vehículo es: "+getCostOfTheVehicle());
+    }
+
     @Override
     public void calculateCostOfMaintenace(){
         int cost =  +(int)(getCostOfTheVehicle()*0.02 + Math.pow(1.1,maxSpeed/220.0 ));

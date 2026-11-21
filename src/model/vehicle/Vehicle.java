@@ -15,6 +15,10 @@ public abstract class Vehicle{
     protected abstract String generateID();
     protected abstract void calculateCostOfMaintenace();
 
+    public void showVehicle(){
+        System.out.println("ID: "+getID()+"  |  "+getModelo());
+    }
+
     public String getID() {
         return ID;
     }

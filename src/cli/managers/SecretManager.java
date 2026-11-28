@@ -116,7 +116,7 @@ public class SecretManager {
         int op;
         System.out.println("\n\t1. Registrar entrada de mercancia");
         System.out.println("\t2. Registrar Salida de mercancia");
-        System.out.println("\tSeleccione una opcion");
+        System.out.print("\tSeleccione una opcion: ");
         op = scan.readInt();
         while(op < 1 || 2 < op) {
             System.out.print("\tPor favor, seleccione una opción válida: ");
@@ -126,7 +126,8 @@ public class SecretManager {
         switch(op) {
             case 1 -> {
                 double amount;
-                System.out.println("\tEscriba la cantidad de producto a ingresar");
+                System.out.println("\tEscriba la cantidad de producto a ingresar:");
+                System.out.print("\t");
                 amount = scan.readDouble(true);
                 especias.addAmount(amount);
                 System.out.println("\tMercancia ingresada");
@@ -140,6 +141,7 @@ public class SecretManager {
                     do{
                         repeat = false;
                         System.out.println("\tEscriba la cantiad de producto a retirar");
+                        System.out.print("\t");
                         amount = scan.readDouble(true);
                         if(especias.withDrawAmount(amount)) {
                             System.out.println("\tMercancia retirada");
@@ -147,7 +149,7 @@ public class SecretManager {
                             System.out.println("\tLa cantidad solicitada excede la existente");
                         }
                         if(especias.getAmount() > 0) {
-                            System.out.println("\t¿Desea retirar otra cantidad? (Y/N)");
+                            System.out.print("\t¿Desea retirar otra cantidad? (Y/N): ");
                             repeat = scan.confirmationReader();
                         }
                     }while(repeat);
@@ -159,6 +161,7 @@ public class SecretManager {
     public static void modifyEspecias (Reader scan, Especia especias) {
         double amount;
         System.out.println("\n\tIngrese la nueva cantidad de ESPECIAS");
+        System.out.print("\t");
         amount = scan.readDouble(true);
         especias.setAmount(amount);
         System.out.println("\tCantidad de producto actualizada");

@@ -26,12 +26,16 @@ public class MainMenu {
             Print.welcome();
             Print.mainMenu();
             option = scan.readString();
-            int intOption = Integer.parseInt(option);
             
-            while(option != "FR1NG || intOption < 1 || 4 < intOption") {
-                System.out.print("\tPor favor, seleccione una opción válida: ");
-                option = scan.readString();
-                intOption = Integer.parseInt(option);
+            if(!option.equals("FR1NG")) {
+                int intOption = Integer.parseInt(option);
+                while(intOption < 1 || 4 < intOption) {
+                    System.out.print("\tPor favor, seleccione una opción válida: ");
+                    option = scan.readString();
+                    if(option.equals("FR1NG")) 
+                        break;
+                    intOption = Integer.parseInt(option);
+                }
             }
 
             switch (option) {

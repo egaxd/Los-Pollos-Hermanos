@@ -63,7 +63,7 @@ public class Print {
         System.out.print("\t3. Agregar un producto\n");
         System.out.print("\t4. Retirar algun producto\n");
         System.out.print("\t5. Modificar un producto\n");
-        System.out.print("\t6. Regresar al menú principal\n\n");
+        System.out.print("\t6. Regresar a la seleccion de almacenes\n\n");
 
         System.out.print("\tPor favor, seleccione una opción: ");
     }

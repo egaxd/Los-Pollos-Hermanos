@@ -100,7 +100,7 @@ public class Warehouse {
     public void showWarehouse() {
         System.out.println("\tID : "+id);
         address.showAddress();
-        System.out.println("\tP R O D U C T O S :");
+        System.out.println("\n\tP R O D U C T O S :");
         showProducts();
     }
 

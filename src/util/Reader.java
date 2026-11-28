@@ -112,4 +112,40 @@ public class Reader {
 
         return c == 'Y' || c == 'y';
     }
+
+    public double readDouble() {
+        String aux;
+        boolean notApproved = false;
+        double num = 0;
+        do {
+            try {
+                notApproved = false;
+                aux = scan.nextLine();
+                num = Double.parseDouble(aux);
+            } catch (NumberFormatException e) {
+                notApproved = true;
+                System.out.print("\tPor favor, introduce solo números: ");
+            }
+        } while (notApproved);
+
+        return num;
+    }
+
+    public double readDouble(boolean positivo) {
+        if (positivo) {
+            double num;
+            boolean approved = false;
+            do {
+                num = readDouble();
+                approved = true;
+                if (num < 0) {
+                    System.out.print("\tPor favor, introduce un número positivo: ");
+                    approved = false;
+                }
+            } while (!approved);
+            return num;
+        } else {
+            return readDouble();
+        }
+    }
 }

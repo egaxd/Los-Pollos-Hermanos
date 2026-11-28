@@ -4,7 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import model.vehicle.Vehicle;
+import model.secret.Especia;
 import model.secret.Log;
+import model.store.Warehouse;
 import util.*;
 
 public class MainMenu {
@@ -15,26 +17,31 @@ public class MainMenu {
         boolean repeat = true;
        
         List <Vehicle> vehiculosAlmacenados = new ArrayList<>(); // necesario para el funcionamiento de Vehiculos
+        List <Warehouse> almacenes = new ArrayList<>();
         List <Log> secretLogs = new ArrayList<>();
+        Especia especias = new Especia(0);
         
         do{
-            int option;
+            String option;;
             Print.welcome();
             Print.mainMenu();
-            option = scan.readInt();
-
-            while (option < 1 || 4 < option) {
+            option = scan.readString();
+            int intOption = Integer.parseInt(option);
+            
+            while(option != "FR1NG || intOption < 1 || 4 < intOption") {
                 System.out.print("\tPor favor, seleccione una opción válida: ");
-                option = scan.readInt();
+                option = scan.readString();
+                intOption = Integer.parseInt(option);
             }
 
             switch (option) {
-                case 1 -> {VehiclesMenu.run(vehiculosAlmacenados);}
-                case 2 -> {StoresMenu.run();}
-                case 3 -> {BranchesMenu.run();}
-                case 4 -> {repeat = false;
+                case ("FR1NG") -> {SecretMenu.run(secretLogs, especias);}
+                case "1" -> {VehiclesMenu.run(vehiculosAlmacenados);}
+                case "2" -> {StoresMenu.run(almacenes);}
+                case "3" -> {BranchesMenu.run();}
+                case "4" -> {repeat = false;
                     System.out.println("HASTA LUEGO");
-                } // RECORDAR ENVIAR secretLogs al llamar al menú secreto
+                }
             }
         }while(repeat);
         

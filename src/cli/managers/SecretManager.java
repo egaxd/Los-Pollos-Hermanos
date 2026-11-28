@@ -3,6 +3,7 @@ package cli.managers;
 import java.util.Comparator;
 import java.util.List;
 
+import model.secret.Especia;
 import model.secret.Log;
 import util.Reader;
 
@@ -104,5 +105,62 @@ public class SecretManager {
             }
         }
         return null;
+    }
+
+    public static void checkKg(Reader scan, Especia especias) {
+        System.out.println("\n\t-----Kilogramos actuales de ESPECIA -----");
+        System.out.println("\t"+especias.getAmount()+" kg");
+    }
+
+    public static void recordInventoryMovement(Reader scan, Especia especias) {
+        int op;
+        System.out.println("\n\t1. Registrar entrada de mercancia");
+        System.out.println("\t2. Registrar Salida de mercancia");
+        System.out.println("\tSeleccione una opcion");
+        op = scan.readInt();
+        while(op < 1 || 2 < op) {
+            System.out.print("\tPor favor, seleccione una opción válida: ");
+            op = scan.readInt();
+        }
+
+        switch(op) {
+            case 1 -> {
+                double amount;
+                System.out.println("\tEscriba la cantidad de producto a ingresar");
+                amount = scan.readDouble(true);
+                especias.addAmount(amount);
+                System.out.println("\tMercancia ingresada");
+            }
+            case 2 -> {
+                if(especias.getAmount() == 0) {
+                    System.out.println("\tActualmente no hay mercancia para retirar");
+                } else {
+                    boolean repeat = false;
+                    double amount;
+                    do{
+                        repeat = false;
+                        System.out.println("\tEscriba la cantiad de producto a retirar");
+                        amount = scan.readDouble(true);
+                        if(especias.withDrawAmount(amount)) {
+                            System.out.println("\tMercancia retirada");
+                        } else {
+                            System.out.println("\tLa cantidad solicitada excede la existente");
+                        }
+                        if(especias.getAmount() > 0) {
+                            System.out.println("\t¿Desea retirar otra cantidad? (Y/N)");
+                            repeat = scan.confirmationReader();
+                        }
+                    }while(repeat);
+                }
+            }
+        }
+    }
+
+    public static void modifyEspecias (Reader scan, Especia especias) {
+        double amount;
+        System.out.println("\n\tIngrese la nueva cantidad de ESPECIAS");
+        amount = scan.readDouble(true);
+        especias.setAmount(amount);
+        System.out.println("\tCantidad de producto actualizada");
     }
 }

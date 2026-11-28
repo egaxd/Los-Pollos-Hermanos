@@ -41,15 +41,29 @@ public class Print {
         }
         System.out.print("\tPor favor, seleccione una opción: ");
     }
-//stores prints
+
+    //stores prints
     public static void storesMenu() {
         System.out.print("\n");
         System.out.print("\tMENU ALMACÉNES:\n");
         System.out.print("------------------------------------------\n");
-        System.out.print("\t1. Opción 1\n");
-        System.out.print("\t2. Opción 2\n");
-        System.out.print("\t3. Opción 3\n");
-        System.out.print("\t4. Regresar al menú principal\n\n");
+        System.out.print("\t1. Mostrar almacenes\n");
+        System.out.print("\t2. Seleccionar un almacen\n");
+        System.out.print("\t3. Crear un nuevo almacen\n");
+        System.out.print("\t4. Eliminar un almacen\n");
+        System.out.print("\t5. Buscar un producto\n");
+        System.out.print("\t6. Regresar al menú principal\n\n");
+
+        System.out.print("\tPor favor, seleccione una opción: ");
+    }
+
+    public static void warehouseOptions() {
+        System.out.print("\n\t1. Mostrar Productos\n");
+        System.out.print("\t2. Buscar un producto\n");
+        System.out.print("\t3. Agregar un producto\n");
+        System.out.print("\t4. Retirar algun producto\n");
+        System.out.print("\t5. Modificar un producto\n");
+        System.out.print("\t6. Regresar al menú principal\n\n");
 
         System.out.print("\tPor favor, seleccione una opción: ");
     }
@@ -77,7 +91,7 @@ public class Print {
         System.out.print(DARK_GRAY + "▓▒░ [CONEXIÓN ENCRIPTADA // NIVEL OMEGA] ░▒▓\n" + RESET);
         System.out.print(RED + "\t[!] M3NÚ_S0MBR4 :: 4CC3S0 R3STR1NG1D0 [!]\n" + RESET);
         System.out.print(DARK_GRAY + "═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═╪═\n" + RESET);
-        System.out.print("\t1. Opción 1\n");
+        System.out.print("\t1. Acceder al menú de ESPECIAS\n");
         System.out.print("\t2. Acceder al menú de ventas\n");
         System.out.print("\t3. Regresar al menú principal\n\n");
 

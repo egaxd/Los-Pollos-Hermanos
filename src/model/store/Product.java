@@ -105,7 +105,7 @@ public class Product {
         if(descriptionLine2.isEmpty())
             return line1;
 
-        String line2 = String.format("\t| %-14s | %-20s | %-40s | cantidad: %-4s | %-13s | %-20s |",
+        String line2 = String.format("\t| %-14s | %-20s | %-40s | %-14s | %-13s | %-20s |",
             "",
             "",
             descriptionLine2,
@@ -116,7 +116,7 @@ public class Product {
         if(descriptionLine3.isEmpty())
             return line1 + "\n" + line2;
 
-        String line3 = String.format("\t| %-14s | %-20s | %-40s | cantidad: %-4s | %-13s | %-20s |",
+        String line3 = String.format("\t| %-14s | %-20s | %-40s | %-14s | %-13s | %-20s |",
             "",
             "",
             descriptionLine3,

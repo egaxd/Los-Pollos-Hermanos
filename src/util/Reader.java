@@ -8,83 +8,141 @@ public class Reader {
     public static final Scanner scan = new Scanner(System.in);
 
     public int readInt(){
-        String aux ;
-        boolean notApproved=false;
-        int num=0;
+        String value;
+        boolean notApproved;
+        int num = 0;
+
         do {
             try {
-                notApproved=false;
-                aux = scan.nextLine();
-                num = Integer.parseInt(aux);
+                notApproved = false;
+                value = scan.nextLine();
+                num = Integer.parseInt(value.trim());
             } catch (NumberFormatException e) {
-                notApproved=true;
-                System.out.print("\tPlease, introduce solo números y sin decimales: ");
+                notApproved = true;
+                System.out.print("\tError: ingrese solo un número enteros sin decimales: ");
             }
         } while (notApproved);
 
         return num;
     }
 
-    public int readInt(boolean positivo){
-        if(positivo){
-            int num;
-            boolean approved=false;
-            do{
-                num = readInt();
-                approved=true;
-                if(num<0){
-                    System.out.print("\tPlease, introduce un número entero positivo: ");
-                    approved= false;
-                }
-            }while(!approved);
-            return num;
-        }
-        else return readInt();  
+    public int readInt(boolean positivo) {
+        if (!positivo) return readInt();
+
+        int num;
+
+        do {
+            num = readInt();
+            if (num < 0) System.out.print("\tError: ingrese un número entero positivo: ");
+        } while (num < 0);
+
+        return num;
     }
 
-    public int readInt(int lowLimitInclusive, int highLimitInclusive){
+    public int readInt(int lowLimitInclusive, int highLimitInclusive) {
         int num;
-        boolean approved=false;
-        do{
+        boolean approved;
+
+        do {
             approved = true;
             num = readInt();
-            if(num<lowLimitInclusive){
-                System.out.println("\tPlease, introduce un número mayor o igual a: "+lowLimitInclusive);
+            if (num < lowLimitInclusive) {
+                System.out.print("\tError: ingrese un número mayor o igual a: " + lowLimitInclusive);
                 approved = false;
             }
-            if(highLimitInclusive<num){
-                System.out.println("\tPlease, introduce un número menor o igual a: "+highLimitInclusive);
+            if (highLimitInclusive < num) {
+                System.out.print("\tError: ingrese un número menor o igual a: " + highLimitInclusive);
                 approved = false;
             }
-        }while(!approved);
+        } while (!approved);
+
         return num;
     }
 
-    public float readFloat(){
-        String aux ;
-        boolean notApproved=false;
-        float num=0;
+
+
+
+
+    public String readString() {
+        String value;
+
+        do {
+            value = scan.nextLine();
+            if (value.trim().isEmpty()) {
+                System.out.print("\tError: ingrese una cadena no vacía: ");
+            }
+        } while (value.trim().isEmpty());
+
+        return value;
+    }
+
+
+
+
+
+    public float readFloat() {
+        String value;
+        boolean notApproved;
+        float num = 0.0f;
+
         do {
             try {
-                notApproved=false;
-                aux = scan.nextLine();
-                num = Float.parseFloat(aux);
+                notApproved = false;
+                value = scan.nextLine();
+                num = Float.parseFloat(value.trim());
             } catch (NumberFormatException e) {
-                notApproved=true;
-                System.out.print("\tPor favor, introduce solo números: ");
+                notApproved = true;
+                System.out.print("\tError: ingrese solo un número con parte decimal: ");
             }
         } while (notApproved);
 
         return num;
     }
 
-    public String readString() {
-        return scan.nextLine();
+
+
+
+
+    public double readDouble() {
+        String value;
+        boolean notApproved;
+        double num = 0.0;
+
+        do {
+            try {
+                notApproved = false;
+                value = scan.nextLine();
+                num = Double.parseDouble(value.trim());
+            } catch (NumberFormatException e) {
+                notApproved = true;
+                System.out.print("\tError: ingrese solo un número con parte decimal: ");
+            }
+        } while (notApproved);
+
+        return num;
     }
+
+    public double readDouble(boolean positivo) {
+        if (!positivo) return readDouble();
+
+        double num;
+
+        do {
+            num = readDouble();
+            if (num < 0) System.out.print("\tError: ingrese un número decimal positivo: ");
+        } while (num < 0);
+
+        return num;
+    }
+
+
+
+
 
     public String readDate() {
         boolean fechaV = false;
         String fecha = "date";
+
         do {
             try {
                 fecha = scan.nextLine();
@@ -100,52 +158,20 @@ public class Reader {
 
     public boolean confirmationReader() {
         boolean isValid = false;
-        char c='.';
+        char c = '.';
+
         do{
             String aux = scan.nextLine();
-                if(!aux.isEmpty()){
+                if (!aux.isEmpty()) {
                     c = aux.charAt(0);
-                if(c == 'y' || c == 'Y' || c == 'n' || c == 'N') isValid = true;
+
+                    if (c == 'y' || c == 'Y' || c == 'n' || c == 'N')
+                        isValid = true;
                 }
-            if(!isValid)System.out.print("\tError: Ingrese un carácter valido: ");
+            if (!isValid)
+                System.out.print("\tError: Ingrese un carácter valido: ");
         } while (!isValid);
 
         return c == 'Y' || c == 'y';
-    }
-
-    public double readDouble() {
-        String aux;
-        boolean notApproved = false;
-        double num = 0;
-        do {
-            try {
-                notApproved = false;
-                aux = scan.nextLine();
-                num = Double.parseDouble(aux);
-            } catch (NumberFormatException e) {
-                notApproved = true;
-                System.out.print("\tPor favor, introduce solo números: ");
-            }
-        } while (notApproved);
-
-        return num;
-    }
-
-    public double readDouble(boolean positivo) {
-        if (positivo) {
-            double num;
-            boolean approved = false;
-            do {
-                num = readDouble();
-                approved = true;
-                if (num < 0) {
-                    System.out.print("\tPor favor, introduce un número positivo: ");
-                    approved = false;
-                }
-            } while (!approved);
-            return num;
-        } else {
-            return readDouble();
-        }
     }
 }

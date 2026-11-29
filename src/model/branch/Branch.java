@@ -5,28 +5,44 @@ import model.location.Address;
 public class Branch {
     private final int id;
     private Address address;
-    private String schedule;
-
+    private int employeeCount;
+    private double surface;
+    private double previousMonthIncome;
+    private boolean active;
     private static int countBranch = 0;
 
-    public Branch(Address address, String schedule) {
-        countBranch++;
-        this.id = countBranch;
+    public Branch(Address address, int employeeCount, double surface, double previousMonthIncome) {
+        this.id = ++countBranch;
         this.address = address;
-        this.schedule = schedule;
+        this.employeeCount = employeeCount;
+        this.surface = surface;
+        this.previousMonthIncome = previousMonthIncome;
+        this.active = true;
     }
 
-    public int getId() {return id;}
+    public int getId() { return id; }
 
-    public Address getAddress() {return address;}
-    public void setAddress(Address address) {this.address = address;}
+    public Address getAddress() { return address; }
+    public void setAddress(Address address) { this.address = address; }
 
-    public String getSchedule() {return schedule;}
-    public void setSchedule(String schedule) {this.schedule = schedule;}
+    public int getEmployeeCount() { return employeeCount; }
+    public void setEmployeeCount(int employeeCount) { this.employeeCount = employeeCount; }
+
+    public double getSurface() { return surface; }
+    public void setSurface(double surface) { this.surface = surface; }
+
+    public double getPreviousMonthIncome() { return previousMonthIncome; }
+    public void setPreviousMonthIncome(double income) { this.previousMonthIncome = income; }
+
+    public boolean isActive() { return active; }
+    public void setActive(boolean active) { this.active = active; }
 
     public void showBranch() {
-        System.out.printf("\tId: %02d\n", id);
+        System.out.printf("\tId: %02d%n", id);
         address.showAddress();
-        System.out.printf("\tHorario: %s\n", schedule);
+        System.out.printf("\tEmpleados: %d\n", employeeCount);
+        System.out.printf("\tSuperficie: %.2f m²\n", surface);
+        System.out.printf("\tIngresos del mes anterior: %.2f\n", previousMonthIncome);
+        System.out.printf("\t\tActiva: %s\n", active ? "Sí" : "No");
     }
 }

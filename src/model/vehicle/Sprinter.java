@@ -32,7 +32,7 @@ public class Sprinter extends Vehicle implements EmployedVehicle{
         return "SPR-"+aux;
     }
     @Override
-    public void calculateCostOfMaintenace(){
+    public void calculateCostOfMaintenance(){
         int cost = 250 + (10*getAmoutOfSeats())+(2*getPeopleCanTravelStandUp())+(int)(getCostOfTheVehicle()*0.05);
         setYearlyCostOfMaintenace(cost);
     }

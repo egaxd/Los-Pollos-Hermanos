@@ -23,7 +23,7 @@ public class SUV extends Vehicle implements PersonalVehicle{
     }
 
     @Override
-    public void calculateCostOfMaintenace(){
+    public void calculateCostOfMaintenance(){
         int cost =  +(int)(getCostOfTheVehicle()*0.02 + Math.pow(1.1,maxSpeed/220.0 ));
         setYearlyCostOfMaintenace(cost);
     }

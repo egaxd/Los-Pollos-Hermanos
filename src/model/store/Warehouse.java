@@ -8,9 +8,9 @@ import model.location.Address;
 
 public class Warehouse {
     private static int numOfWareHouses = 0;
-    private String id;
+    private final String id;
     private Address address;
-    private ArrayList<Product> products = new ArrayList<>();
+    private final ArrayList<Product> products = new ArrayList<>();
 
     public Warehouse(Address address) {
         numOfWareHouses ++;
@@ -29,6 +29,10 @@ public class Warehouse {
 
     public Address getAddress() {
         return address;
+    }
+
+    public List<Product> getProducts() {
+        return products;
     }
 
     public void setAddress(Address address) {

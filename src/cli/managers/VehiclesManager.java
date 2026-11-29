@@ -190,17 +190,17 @@ public class VehiclesManager {
             case 3 -> {
                 System.out.print("Introduce la nueva cantidad de asientos: ");
                 sprinter.setAmoutOfSeats(scan.readInt(true));
-                sprinter.calculateCostOfMaintenace();
+                sprinter.calculateCostOfMaintenance();
             }
             case 4 -> {
                 System.out.print("Introduce la nueva cantidad de personas de pie: ");
                 sprinter.setPeopleCanTravelStandUp(scan.readInt(true));
-                sprinter.calculateCostOfMaintenace();
+                sprinter.calculateCostOfMaintenance();
             }
             case 5 -> {
                 System.out.print("Introduce el nuevo costo del vehículo: ");
                 sprinter.setCostOfTheVehicle(scan.readInt(true));
-                sprinter.calculateCostOfMaintenace();
+                sprinter.calculateCostOfMaintenance();
             }
             case 6 -> editing = false;
         }
@@ -238,12 +238,12 @@ public class VehiclesManager {
                 case 4 -> {
                     System.out.print("Introduce el nuevo costo del vehículo: ");
                     suv.setCostOfTheVehicle(scan.readInt(true));
-                    suv.calculateCostOfMaintenace();
+                    suv.calculateCostOfMaintenance();
                 }
                 case 5 -> {
                     System.out.print("Introduce la nueva velocidad máxima: ");
                     suv.setMaxSpeed(scan.readInt(true));
-                    suv.calculateCostOfMaintenace();
+                    suv.calculateCostOfMaintenance();
                 }
                 case 6 -> editing = false;
             }
@@ -276,12 +276,12 @@ public class VehiclesManager {
                 case 3 -> {
                     System.out.print("Introduce la nueva carga máxima (kg): ");
                     truck.setMaxLoad(scan.readInt(true));
-                    truck.calculateCostOfMaintenace();
+                    truck.calculateCostOfMaintenance();
                 }
                 case 4 -> {
                     System.out.print("¿Cuenta con permisos para cruzar a México? (yes/no): ");
                     truck.setCanCrossToMexico(scan.confirmationReader());
-                    truck.calculateCostOfMaintenace();
+                    truck.calculateCostOfMaintenance();
                 }
                 case 5 -> editing = false;
             }

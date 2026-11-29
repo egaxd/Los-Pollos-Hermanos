@@ -25,18 +25,18 @@ public class MainMenu {
             Print.welcome();
             Print.mainMenu();
             String option = scan.readString();
-            
-            if(!option.equals("FR1NG")) {
-                int intOption = Integer.parseInt(option);
+            int intOption = -1;
 
-                while(intOption < 1 || 4 < intOption) {
+            while (!option.equals("FR1NG")) {
+                try {
+                    intOption = Integer.parseInt(option);
+                    if (1 <= intOption && intOption <= 4) {
+                        option = Integer.toString(intOption);
+                        break;
+                    }
+                } catch (NumberFormatException exception) {
                     System.out.print("\tPor favor, seleccione una opción válida: ");
                     option = scan.readString();
-
-                    if(option.equals("FR1NG")) 
-                        break;
-
-                    intOption = Integer.parseInt(option);
                 }
             }
 

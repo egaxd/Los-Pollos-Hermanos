@@ -2,12 +2,15 @@ package cli;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.io.IOException;
 
 import model.vehicle.Vehicle;
 import model.secret.Especia;
 import model.secret.Log;
 import model.store.Warehouse;
 import model.branch.Branch;
+import persistence.FileReader;
+import persistence.FileWriter;
 import util.*;
 
 public class MainMenu {
@@ -22,6 +25,16 @@ public class MainMenu {
         List <Branch> sucursales = new ArrayList<>();
         List <Log> secretLogs = new ArrayList<>();
         Especia especias = new Especia(0);
+
+        try {
+            vehiculosAlmacenados = FileReader.readVehicles();
+            almacenes = FileReader.readWarehouses();
+            sucursales = FileReader.readBranches();
+            secretLogs = FileReader.readSales();
+            especias = FileReader.readEspecias();
+        } catch (IOException exception) {
+            System.out.println("\tNo se pudieron cargar todos los datos: " + exception.getMessage());
+        }
         
         do {
             Print.welcome();
@@ -47,7 +60,22 @@ public class MainMenu {
                 case "1" -> { VehiclesMenu.run(vehiculosAlmacenados); }
                 case "2" -> { StoresMenu.run(almacenes); }
                 case "3" -> { BranchesMenu.run(sucursales); }
-                case "4" -> { repeat = false; Print.exit(); }
+                case "4" -> {
+                    try {
+                        FileWriter.writeVehicles(vehiculosAlmacenados);
+                        FileWriter.writeWarehouses(almacenes);
+                        FileWriter.writeProducts(almacenes);
+                        FileWriter.writeInventory(almacenes);
+                        FileWriter.writeAdresses(sucursales);
+                        FileWriter.writeBranches(sucursales);
+                        FileWriter.writeEspecias(especias);
+                        FileWriter.writeSales(secretLogs);
+                    } catch (IOException exception) {
+                        System.out.println("\tNo se pudieron guardar todos los datos: " + exception.getMessage());
+                    }
+                    repeat = false;
+                    Print.exit();
+                }
             }
         } while(repeat);
         

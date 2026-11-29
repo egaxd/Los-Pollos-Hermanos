@@ -29,7 +29,7 @@ public class Truck extends Vehicle implements TransportVehicle{
         return "TRK-"+aux;
     }
     @Override
-    public void calculateCostOfMaintenace(){
+    public void calculateCostOfMaintenance(){
         int cost = (int)(getMaxLoad()*0.01) ;
         if(getCanCrossToMexico()) cost +=1000;
         setYearlyCostOfMaintenace(cost);

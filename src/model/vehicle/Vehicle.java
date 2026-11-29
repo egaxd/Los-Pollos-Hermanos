@@ -2,18 +2,18 @@ package model.vehicle;
 public abstract class Vehicle{
     private String ID;
     private String modelo;
-    private boolean aviableInStorage;
-    private int yearlyCostOfMaintenace;
+    private boolean availableInStorage;
+    private int yearlyCostOfMaintenance;
 
     public Vehicle(String modelo){
         this.ID = generateID();
         this.modelo = modelo;
-        this.aviableInStorage = true;
-        calculateCostOfMaintenace();
+        this.availableInStorage = true;
+        calculateCostOfMaintenance();
     }
 
     protected abstract String generateID();
-    protected abstract void calculateCostOfMaintenace();
+    protected abstract void calculateCostOfMaintenance();
 
     public void showVehicle(){
         System.out.println("ID: "+getID()+"  |  "+getModelo());
@@ -21,12 +21,12 @@ public abstract class Vehicle{
 
     public void showDetailedVehicle(){
         showVehicle();
-        if(aviableInStorage){
-            System.out.println("\tSe encuentra disponible en el almacen");
+        if(availableInStorage){
+            System.out.println("\tSe encuentra disponible en el almacén");
         }else{
-            System.out.println("\tNo se encuentra disponible en el almacen");
+            System.out.println("\tNo se encuentra disponible en el almacén");
         }
-        System.out.println("\tEl costo anual de mantenimiento es: "+getYearlyCostOfMaintenace());
+        System.out.print("\tEl costo anual de mantenimiento es: "+getYearlyCostOfMaintenace());
     }
 
     public String getID() {
@@ -42,26 +42,26 @@ public abstract class Vehicle{
         this.modelo = modelo;
     }
     public boolean isAviable() {
-        return aviableInStorage;
+        return availableInStorage;
     }
     public void setAviable(boolean aviableInStorage) {
-        this.aviableInStorage = aviableInStorage;
+        this.availableInStorage = aviableInStorage;
     }
 
     public boolean isAviableInStorage() {
-        return aviableInStorage;
+        return availableInStorage;
     }
 
     public void setAviableInStorage(boolean aviableInStorage) {
-        this.aviableInStorage = aviableInStorage;
+        this.availableInStorage = aviableInStorage;
     }
 
     public int getYearlyCostOfMaintenace() {
-        return yearlyCostOfMaintenace;
+        return yearlyCostOfMaintenance;
     }
 
     public void setYearlyCostOfMaintenace(int yearlyCostOfMaintenace) {
-        this.yearlyCostOfMaintenace = yearlyCostOfMaintenace;
+        this.yearlyCostOfMaintenance = yearlyCostOfMaintenace;
     }
     
     

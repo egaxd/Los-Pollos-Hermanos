@@ -18,9 +18,9 @@ public class Sprinter extends Vehicle implements EmployedVehicle{
     @Override 
     public void showDetailedVehicle() {
         super.showDetailedVehicle();
-        System.out.print("\tCuenta con "+ getAmountOfSeats()+" asientos\n");
-        System.out.print("\t"+getPeopleCanTravelStandUp()+" personas pueden viajar de pie\n");
-        System.out.print("\tEl costo del vehículo es: "+getCostOfTheVehicle()+"\n");
+        System.out.print("\t\tCuenta con "+ getAmountOfSeats()+" asientos\n");
+        System.out.print("\t\t"+getPeopleCanTravelStandUp()+" personas pueden viajar de pie\n");
+        System.out.print("\t\tEl costo del vehículo es: "+getCostOfTheVehicle()+"\n\n");
     }
 
     @Override

@@ -33,11 +33,11 @@ public class Print {
         System.out.print("\tPor favor, seleccione una opción: ");
     }
 
-    public static void showVehiclesTypes(boolean cancelar){
+    public static void showVehiclesTypes(boolean cancelar) {
         System.out.print("\tTipos de vehículos existentes\n");
         System.out.print("\t1. De pasajeros | 2. Personal | 3. De carga \n");
-        if(cancelar){
-            System.out.println("4. Cancelar");
+        if (cancelar) {
+            System.out.println("\t4. Cancelar");
         }
         System.out.print("\tPor favor, seleccione una opción: ");
     }
@@ -48,9 +48,9 @@ public class Print {
         System.out.print("\tMENU ALMACÉNES:\n");
         System.out.print("------------------------------------------\n");
         System.out.print("\t1. Mostrar almacenes\n");
-        System.out.print("\t2. Seleccionar un almacen\n");
-        System.out.print("\t3. Crear un nuevo almacen\n");
-        System.out.print("\t4. Eliminar un almacen\n");
+        System.out.print("\t2. Seleccionar un almacén\n");
+        System.out.print("\t3. Crear un nuevo almacén\n");
+        System.out.print("\t4. Eliminar un almacén\n");
         System.out.print("\t5. Buscar un producto\n");
         System.out.print("\t6. Regresar al menú principal\n\n");
 
@@ -61,9 +61,9 @@ public class Print {
         System.out.print("\n\t1. Mostrar Productos\n");
         System.out.print("\t2. Buscar un producto\n");
         System.out.print("\t3. Agregar un producto\n");
-        System.out.print("\t4. Retirar algun producto\n");
+        System.out.print("\t4. Retirar algún producto\n");
         System.out.print("\t5. Modificar un producto\n");
-        System.out.print("\t6. Regresar a la seleccion de almacenes\n\n");
+        System.out.print("\t6. Regresar a la selección de almacenes\n\n");
 
         System.out.print("\tPor favor, seleccione una opción: ");
     }
@@ -77,7 +77,8 @@ public class Print {
         System.out.print("\t3. Eliminar sucursal\n");
         System.out.print("\t4. Ver una sucursal\n");
         System.out.print("\t5. Ver todas las sucursales\n");
-        System.out.print("\t6. Regresar al menú principal\n\n");
+        System.out.print("\t6. Consultar ingresos totales del mes anterior\n");
+        System.out.print("\t7. Regresar al menú principal\n\n");
 
         System.out.print("\tPor favor, seleccione una opción: ");
     }
@@ -131,7 +132,7 @@ public class Print {
     System.out.print("\t4. Volver al menú anterior\n\n");
 
     System.out.print(RED + "\t>> Ingrese comando: " + RESET);
-}
+    }
 
     public static void exit() {
         System.out.print("\n");

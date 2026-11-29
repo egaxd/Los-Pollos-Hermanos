@@ -1,16 +1,8 @@
 package cli;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.io.IOException;
 
-import model.vehicle.Vehicle;
-import model.secret.Especia;
-import model.secret.Log;
-import model.store.Warehouse;
-import model.branch.Branch;
-import persistence.FileReader;
-import persistence.FileWriter;
+import application.ApplicationFacade;
 import util.*;
 
 public class MainMenu {
@@ -19,19 +11,10 @@ public class MainMenu {
     public static void run() {
 
         boolean repeat = true;
-       
-        List <Vehicle> vehiculosAlmacenados = new ArrayList<>();
-        List <Warehouse> almacenes = new ArrayList<>();
-        List <Branch> sucursales = new ArrayList<>();
-        List <Log> secretLogs = new ArrayList<>();
-        Especia especias = new Especia(0);
+        ApplicationFacade application = new ApplicationFacade();
 
         try {
-            vehiculosAlmacenados = FileReader.readVehicles();
-            almacenes = FileReader.readWarehouses();
-            sucursales = FileReader.readBranches();
-            secretLogs = FileReader.readSales();
-            especias = FileReader.readEspecias();
+            application.loadApplicationData();
         } catch (IOException exception) {
             System.out.println("\tNo se pudieron cargar todos los datos: " + exception.getMessage());
         }
@@ -56,20 +39,21 @@ public class MainMenu {
             }
 
             switch (option) {
-                case ("FR1NG") -> { SecretMenu.run(secretLogs, especias); }
-                case "1" -> { VehiclesMenu.run(vehiculosAlmacenados); }
-                case "2" -> { StoresMenu.run(almacenes); }
-                case "3" -> { BranchesMenu.run(sucursales); }
+                case ("FR1NG") -> {
+                    try {
+                        application.loadSecretData();
+                        SecretMenu.run(application.getSecretLogs(), application.getEspecias());
+                    } catch (IOException exception) {
+                        System.out.println("\tNo se pudieron cargar los datos secretos: " + exception.getMessage());
+                    }
+                }
+                case "1" -> { VehiclesMenu.run(application.getVehicles()); }
+                case "2" -> { StoresMenu.run(application.getWarehouses()); }
+                case "3" -> { BranchesMenu.run(application.getBranches()); }
                 case "4" -> {
                     try {
-                        FileWriter.writeVehicles(vehiculosAlmacenados);
-                        FileWriter.writeWarehouses(almacenes);
-                        FileWriter.writeProducts(almacenes);
-                        FileWriter.writeInventory(almacenes);
-                        FileWriter.writeAdresses(sucursales);
-                        FileWriter.writeBranches(sucursales);
-                        FileWriter.writeEspecias(especias);
-                        FileWriter.writeSales(secretLogs);
+                        application.saveApplicationData();
+                        application.saveSecretData();
                     } catch (IOException exception) {
                         System.out.println("\tNo se pudieron guardar todos los datos: " + exception.getMessage());
                     }
@@ -78,6 +62,5 @@ public class MainMenu {
                 }
             }
         } while(repeat);
-        
     }
 }

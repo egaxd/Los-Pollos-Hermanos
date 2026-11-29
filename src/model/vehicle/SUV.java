@@ -18,9 +18,9 @@ public class SUV extends Vehicle implements PersonalVehicle{
     @Override 
     public void showDetailedVehicle() {
         super.showDetailedVehicle();
-        System.out.print("\tCuenta con "+ getAmountOfSeats()+" asientos\n");
-        System.out.print("\tLa velocidad máxima es: "+getMaxSpeed()+" [km/h]\n");
-        System.out.print("\tEl costo del vehículo es: "+getCostOfTheVehicle()+"\n");
+        System.out.print("\t\tCuenta con "+ getAmountOfSeats()+" asientos\n");
+        System.out.print("\t\tLa velocidad máxima es: "+getMaxSpeed()+" [km/h]\n");
+        System.out.print("\t\tEl costo del vehículo es: "+getCostOfTheVehicle()+"\n\n");
     }
 
     @Override

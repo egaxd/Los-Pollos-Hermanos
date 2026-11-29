@@ -22,11 +22,11 @@ public abstract class Vehicle{
     public void showDetailedVehicle() {
         showVehicle();
         if(availableInStorage){
-            System.out.println("\tSe encuentra disponible en el almacén");
+            System.out.println("\t\tSe encuentra disponible en el almacén");
         }else{
-            System.out.println("\tNo se encuentra disponible en el almacén");
+            System.out.println("\t\tNo se encuentra disponible en el almacén");
         }
-        System.out.print("\tEl costo anual de mantenimiento es: "+ getYearlyCostOfMaintenance()+"\n");
+        System.out.print("\t\tEl costo anual de mantenimiento es: "+ getYearlyCostOfMaintenance()+"\n");
     }
 
     public String getID() { return ID; }

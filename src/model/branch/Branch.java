@@ -43,6 +43,6 @@ public class Branch {
         System.out.printf("\tEmpleados: %d\n", employeeCount);
         System.out.printf("\tSuperficie: %.2f m²\n", surface);
         System.out.printf("\tIngresos del mes anterior: %.2f\n", previousMonthIncome);
-        System.out.printf("\t\tActiva: %s\n", active ? "Sí" : "No");
+        System.out.printf("\t\tActiva: %s\n\n", active ? "Sí" : "No");
     }
 }

@@ -1,7 +1,7 @@
 package model.store;
 
 public class Product {
-    private String id;
+    private final String id;
     private String name;
     private String description;
     private int amount;
@@ -21,7 +21,7 @@ public class Product {
         String nameL = name.trim().toLowerCase();
         String descriptionL = description.trim().toLowerCase();
         String base = nameL + " " + descriptionL;
-        long h = 0L; 
+        long h = 0L;
         for (int i = 0; i < base.length(); i++) {
             h = (h * 31 + base.charAt(i)) % (MODULE);
         }
@@ -38,45 +38,24 @@ public class Product {
         return id;
     }
 
-    public String getName() {
-        return name;
-    }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
 
-    public void setName(String name) {
-        this.name = name;
-    }
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
 
-    public String getDescription() {
-        return description;
-    }
+    public int getAmount() { return amount; }
+    public void setAmount(int amount) { this.amount = amount; }
 
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public int getAmount() {
-        return amount;
-    }
-
-    public void setAmount(int amount) {
-        this.amount = amount;
-    }
-
-    public double getWeightPerUnit() {
-        return weightPerUnit;
-    }
-
-    public void setWeightPerUnit(double weightPerUnit) {
-        this.weightPerUnit = weightPerUnit;
-    }
+    public double getWeightPerUnit() { return weightPerUnit; }
+    public void setWeightPerUnit(double weightPerUnit) { this.weightPerUnit = weightPerUnit; }
 
     public double getTotalWeight() {
         return (this.amount * this.weightPerUnit);
     }
 
-    public boolean addAmount(int amount) {
+    public void addAmount(int amount) {
         this.amount += amount;
-        return true;
     }
 
     public boolean withDrawAmount(int amount) {
@@ -87,7 +66,7 @@ public class Product {
         return false;
     }
 
-    @Override 
+    @Override
     public String toString() {
         String descriptionText = this.description;
         if(descriptionText == null) {
@@ -110,23 +89,23 @@ public class Product {
                 String spare2 = spare.substring(40);
                 if(spare2.length() > 40)
                     descriptionLine3 = spare2.substring(0, 37) + "...";
-                else 
+                else
                     descriptionLine3 = spare2;
             }
         }
 
-        String line1 = String.format("| %-14s | %-20s | %-40s | cantidad: %-4s | %-6.2f kg P.U | %-9.2f kg Totales |", 
+        String line1 = String.format("\t| %-14s | %-20s | %-40s | cantidad: %-4s | %-6.2f kg P.U | %-9.2f kg Totales |",
             this.id,
             this.name,
             descriptionLine,
             this.amount,
             this.weightPerUnit,
             this.getTotalWeight());
-        
+
         if(descriptionLine2.isEmpty())
             return line1;
 
-        String line2 = String.format("| %-14s | %-20s | %-40s | cantidad: %-4s | %-13s | %-20s |", 
+        String line2 = String.format("\t| %-14s | %-20s | %-40s | cantidad: %-4s | %-13s | %-20s |",
             "",
             "",
             descriptionLine2,
@@ -137,7 +116,7 @@ public class Product {
         if(descriptionLine3.isEmpty())
             return line1 + "\n" + line2;
 
-        String line3 = String.format("| %-14s | %-20s | %-40s | cantidad: %-4s | %-13s | %-20s |",
+        String line3 = String.format("\t| %-14s | %-20s | %-40s | cantidad: %-4s | %-13s | %-20s |",
             "",
             "",
             descriptionLine3,

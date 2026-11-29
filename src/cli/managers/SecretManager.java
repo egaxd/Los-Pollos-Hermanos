@@ -8,11 +8,18 @@ import model.secret.Log;
 import util.Reader;
 
 public class SecretManager {
+
+    private static void header(String title) {
+        System.out.print("\n\t" + title + "\n");
+        System.out.print("\t------------------------------------------\n\n");
+    }
+
     private static final Reader scan = new Reader();
 
     public static void showSecretLogs(List <Log> secretLogs){
+        header("SHOW SALES LOG");
         if(secretLogs.isEmpty()){
-            System.out.println("Aún no se encuentra ningun regístro");
+            System.out.print("\tAún no se encuentra ningun regístro\n");
             return ;
         }
         for(Log aux : secretLogs){
@@ -20,24 +27,26 @@ public class SecretManager {
         }
     }
     public static void writeNewSecretLog(List <Log> secretLogs){
-        System.out.println("Introduce la fecha de la venta en formato AAAA-MM-DD");
+        header("ADD SALES LOG");
+        System.out.print("\tIntroduce la fecha de la venta en formato AAAA-MM-DD\n");
         String day = scan.readDate();
-        System.out.println("Introduce las ganancias (o perdidas) de esa fecha");
+        System.out.print("\tIntroduce las ganancias (o perdidas) de esa fecha\n");
         float earnings = scan.readFloat();
         secretLogs.add(new Log(day, earnings));
         secretLogs.sort(Comparator.comparing(Log::getDay));
     }
     public static void editSecretLog(List <Log> secretLogs){
+        header("EDIT SALES LOG");
         if(secretLogs.isEmpty()){
-            System.out.println("Aún no se encuentra ningun regístro");
+            System.out.print("\tAún no se encuentra ningun regístro\n");
             return ;
-        }System.out.println("Introduce la fecha del registro que deseas editar (AAAA-MM-DD): ");
+        }System.out.print("\tIntroduce la fecha del registro que deseas editar (AAAA-MM-DD): \n");
         String day = scan.readDate();
         Log registro = buscarPorFecha(secretLogs, day);
 
         if (registro == null) {
-            System.out.println("No se encontró un registro con esa fecha.");
-            System.out.print("¿Deseas volver a intentarlo? (yes/no): ");
+            System.out.print("\tNo se encontró un registro con esa fecha.\n");
+            System.out.print("\t¿Deseas volver a intentarlo? (yes/no): ");
             if (scan.confirmationReader()) {
                 editSecretLog(secretLogs);
             }
@@ -46,23 +55,23 @@ public class SecretManager {
 
         boolean editing = true;
         while (editing) {
-            System.out.println("\n--- Editando Registro ---");
+            System.out.print("\n\t--- Editando Registro ---\n");
             registro.show();
-            System.out.println("\n¿Qué campo deseas modificar?");
-            System.out.println("1. Fecha");
-            System.out.println("2. Ganancias / Pérdidas");
-            System.out.println("3. Terminar edición");
-            System.out.print("Seleccione una opción: ");
+            System.out.print("\n\t¿Qué campo deseas modificar?\n");
+            System.out.print("\t1. Fecha\n");
+            System.out.print("\t2. Ganancias / Pérdidas\n");
+            System.out.print("\t3. Terminar edición\n");
+            System.out.print("\tSeleccione una opción: ");
 
             int op = scan.readInt(1, 3);
             switch (op) {
                 case 1 -> {
-                    System.out.print("Introduce la nueva fecha (AAAA-MM-DD): ");
+                    System.out.print("\tIntroduce la nueva fecha (AAAA-MM-DD): ");
                     registro.setDay(scan.readDate());
                     secretLogs.sort(Comparator.comparing(Log::getDay));
                 }
                 case 2 -> {
-                    System.out.print("Introduce las nuevas ganancias (o pérdidas): ");
+                    System.out.print("\tIntroduce las nuevas ganancias (o pérdidas): ");
                     registro.setEarnings(scan.readFloat());
                 }
                 case 3 -> editing = false;
@@ -71,22 +80,23 @@ public class SecretManager {
         }
 
     public static void deleteSecretLog(List<Log> secretLogs) {
+        header("DELETE SALES LOG");
         if (secretLogs.isEmpty()) {
-            System.out.println("Aún no se encuentra ningun registro");
+            System.out.print("\tAún no se encuentra ningun registro\n");
             return;
         }
 
-        System.out.print("Introduce la fecha del registro a eliminar (AAAA-MM-DD): ");
+        System.out.print("\tIntroduce la fecha del registro a eliminar (AAAA-MM-DD): ");
         String day = scan.readDate();
         Log aux = buscarPorFecha(secretLogs, day);
 
         if (aux == null) {
-            System.out.println("No existe un registro con esa fecha.");
+            System.out.print("\tNo existe un registro con esa fecha.\n");
             return;
         }
 
         secretLogs.remove(aux);
-        System.out.println("Registro eliminado con éxito.");
+        System.out.print("\tRegistro eliminado con éxito.\n");
     }
 
     private static Log buscarPorFecha(List<Log> lista, String fechaBuscada) {
@@ -110,14 +120,16 @@ public class SecretManager {
     }
 
     public static void checkKg(Especia especias) {
-        System.out.println("\n\t-----Kilogramos actuales de ESPECIA -----");
+        header("CHECK ESPECIAS INVENTORY");
+        System.out.print("\n\t-----Kilogramos actuales de ESPECIA -----\n");
         System.out.println("\t"+especias.getAmount()+" kg");
     }
 
     public static void recordInventoryMovement(Especia especias) {
+        header("UPDATE ESPECIAS INVENTORY");
         int op;
-        System.out.println("\n\t1. Registrar entrada de mercancia");
-        System.out.println("\t2. Registrar Salida de mercancia");
+        System.out.print("\n\t1. Registrar entrada de mercancia\n");
+        System.out.print("\t2. Registrar Salida de mercancia\n");
         System.out.print("\tSeleccione una opcion: ");
         op = scan.readInt();
         while(op < 1 || 2 < op) {
@@ -128,27 +140,27 @@ public class SecretManager {
         switch(op) {
             case 1 -> {
                 double amount;
-                System.out.println("\tEscriba la cantidad de producto a ingresar:");
+                System.out.print("\tEscriba la cantidad de producto a ingresar:\n");
                 System.out.print("\t");
                 amount = scan.readDouble(true);
                 especias.addAmount(amount);
-                System.out.println("\tMercancia ingresada");
+                System.out.print("\tMercancia ingresada\n");
             }
             case 2 -> {
                 if(especias.getAmount() == 0) {
-                    System.out.println("\tActualmente no hay mercancia para retirar");
+                    System.out.print("\tActualmente no hay mercancia para retirar\n");
                 } else {
                     boolean repeat = false;
                     double amount;
                     do{
                         repeat = false;
-                        System.out.println("\tEscriba la cantiad de producto a retirar");
+                        System.out.print("\tEscriba la cantiad de producto a retirar\n");
                         System.out.print("\t");
                         amount = scan.readDouble(true);
                         if(especias.withDrawAmount(amount)) {
-                            System.out.println("\tMercancia retirada");
+                            System.out.print("\tMercancia retirada\n");
                         } else {
-                            System.out.println("\tLa cantidad solicitada excede la existente");
+                            System.out.print("\tLa cantidad solicitada excede la existente\n");
                         }
                         if(especias.getAmount() > 0) {
                             System.out.print("\t¿Desea retirar otra cantidad? (Y/N): ");
@@ -161,11 +173,12 @@ public class SecretManager {
     }
 
     public static void modifyEspecias (Especia especias) {
+        header("MODIFY ESPECIAS INVENTORY");
         double amount;
-        System.out.println("\n\tIngrese la nueva cantidad de ESPECIAS");
+        System.out.print("\n\tIngrese la nueva cantidad de ESPECIAS\n");
         System.out.print("\t");
         amount = scan.readDouble(true);
         especias.setAmount(amount);
-        System.out.println("\tCantidad de producto actualizada");
+        System.out.print("\tCantidad de producto actualizada\n");
     }
 }

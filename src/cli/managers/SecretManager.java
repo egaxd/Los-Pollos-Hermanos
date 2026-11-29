@@ -8,7 +8,9 @@ import model.secret.Log;
 import util.Reader;
 
 public class SecretManager {
-    public static void showSecretLogs(Reader scan, List <Log> secretLogs){
+    private static final Reader scan = new Reader();
+
+    public static void showSecretLogs(List <Log> secretLogs){
         if(secretLogs.isEmpty()){
             System.out.println("Aún no se encuentra ningun regístro");
             return ;
@@ -17,7 +19,7 @@ public class SecretManager {
             aux.show();
         }
     }
-    public static void writeNewSecretLog(Reader scan, List <Log> secretLogs){
+    public static void writeNewSecretLog(List <Log> secretLogs){
         System.out.println("Introduce la fecha de la venta en formato AAAA-MM-DD");
         String day = scan.readDate();
         System.out.println("Introduce las ganancias (o perdidas) de esa fecha");
@@ -25,7 +27,7 @@ public class SecretManager {
         secretLogs.add(new Log(day, earnings));
         secretLogs.sort(Comparator.comparing(Log::getDay));
     }
-    public static void editSecretLog(Reader scan, List <Log> secretLogs){
+    public static void editSecretLog(List <Log> secretLogs){
         if(secretLogs.isEmpty()){
             System.out.println("Aún no se encuentra ningun regístro");
             return ;
@@ -37,7 +39,7 @@ public class SecretManager {
             System.out.println("No se encontró un registro con esa fecha.");
             System.out.print("¿Deseas volver a intentarlo? (yes/no): ");
             if (scan.confirmationReader()) {
-                editSecretLog(scan, secretLogs);
+                editSecretLog(secretLogs);
             }
             return;
         }
@@ -68,7 +70,7 @@ public class SecretManager {
             }
         }
 
-    public static void deleteSecretLog(Reader scan, List<Log> secretLogs) {
+    public static void deleteSecretLog(List<Log> secretLogs) {
         if (secretLogs.isEmpty()) {
             System.out.println("Aún no se encuentra ningun registro");
             return;
@@ -107,12 +109,12 @@ public class SecretManager {
         return null;
     }
 
-    public static void checkKg(Reader scan, Especia especias) {
+    public static void checkKg(Especia especias) {
         System.out.println("\n\t-----Kilogramos actuales de ESPECIA -----");
         System.out.println("\t"+especias.getAmount()+" kg");
     }
 
-    public static void recordInventoryMovement(Reader scan, Especia especias) {
+    public static void recordInventoryMovement(Especia especias) {
         int op;
         System.out.println("\n\t1. Registrar entrada de mercancia");
         System.out.println("\t2. Registrar Salida de mercancia");
@@ -158,7 +160,7 @@ public class SecretManager {
         }
     }
 
-    public static void modifyEspecias (Reader scan, Especia especias) {
+    public static void modifyEspecias (Especia especias) {
         double amount;
         System.out.println("\n\tIngrese la nueva cantidad de ESPECIAS");
         System.out.print("\t");

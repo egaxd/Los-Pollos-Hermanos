@@ -10,8 +10,6 @@ import model.secret.Log;
 public class SecretMenu {
     public static Reader scan = new Reader();
 
-    
-
     public static void run(List <Log> secretLogs, Especia especias) {
         int option;
 
@@ -25,14 +23,15 @@ public class SecretMenu {
             }
 
             switch (option) {
-                case 1 -> {runMercanciaSecreta(especias);}
-                case 2 -> {runLogsMenu(secretLogs);}
-                case 3 -> {return;}
-                default -> {System.out.println("¿how?");}
+                case 1 -> { runMercanciaSecreta(especias); }
+                case 2 -> { runLogsMenu(secretLogs); }
+                case 3 -> { return;}
+                default -> { System.out.println("¿how?"); }
             }
         }
     }
-    private static void runLogsMenu(List <Log> secretLogs){
+
+    private static void runLogsMenu(List <Log> secretLogs) {
         int option;
 
         while (true) {
@@ -45,16 +44,16 @@ public class SecretMenu {
             }
 
             switch (option) {
-                case 1 -> {SecretManager.showSecretLogs(scan,secretLogs);}
-                case 2 -> {SecretManager.writeNewSecretLog(scan,secretLogs);}
-                case 3 -> {SecretManager.editSecretLog(scan,secretLogs);}
-                case 4 -> {SecretManager.deleteSecretLog(scan,secretLogs);}
-                case 5 -> {return;}
+                case 1 -> { SecretManager.showSecretLogs(secretLogs); }
+                case 2 -> { SecretManager.writeNewSecretLog(secretLogs); }
+                case 3 -> { SecretManager.editSecretLog(secretLogs); }
+                case 4 -> { SecretManager.deleteSecretLog(secretLogs); }
+                case 5 -> { return;}
             }
         }
     }
 
-    private static void runMercanciaSecreta(Especia especias){
+    private static void runMercanciaSecreta(Especia especias) {
         int option;
 
         while (true) {
@@ -67,10 +66,10 @@ public class SecretMenu {
             }
 
             switch(option) {
-                case 1 -> {SecretManager.checkKg(scan, especias);}
-                case 2 -> {SecretManager.recordInventoryMovement(scan, especias);}
-                case 3 -> {SecretManager.modifyEspecias(scan, especias);}
-                case 4 -> {return;}
+                case 1 -> { SecretManager.checkKg(especias); }
+                case 2 -> { SecretManager.recordInventoryMovement(especias); }
+                case 3 -> { SecretManager.modifyEspecias(especias); }
+                case 4 -> { return;}
             }
         }
     }

@@ -2,8 +2,9 @@ package cli;
 
 import java.io.IOException;
 
-import application.ApplicationFacade;
 import util.*;
+import application.ApplicationFacade;
+import application.secret.*;
 
 public class MainMenu {
     public static Reader scan = new Reader();
@@ -12,6 +13,7 @@ public class MainMenu {
 
         boolean repeat = true;
         ApplicationFacade application = new ApplicationFacade();
+        SecretSection secretSection = new SecretSectionProxy(new SecretSectionService(application));
 
         try {
             application.loadApplicationData();
@@ -41,8 +43,7 @@ public class MainMenu {
             switch (option) {
                 case ("FR1NG") -> {
                     try {
-                        application.loadSecretData();
-                        SecretMenu.run(application.getSecretLogs(), application.getEspecias());
+                        secretSection.open();
                     } catch (IOException exception) {
                         System.out.println("\tNo se pudieron cargar los datos secretos: " + exception.getMessage());
                     }

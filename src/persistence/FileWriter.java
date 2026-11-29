@@ -122,12 +122,12 @@ public class FileWriter {
 
             if (vehicle instanceof Sprinter sprinter) {
                 type = "SPRINTER";
-                seats = String.valueOf(sprinter.getAmoutOfSeats());
+                seats = String.valueOf(sprinter.getAmountOfSeats());
                 standingPassengers = String.valueOf(sprinter.getPeopleCanTravelStandUp());
                 vehicleCost = String.valueOf(sprinter.getCostOfTheVehicle());
             } else if (vehicle instanceof SUV suv) {
                 type = "SUV";
-                seats = String.valueOf(suv.getAmoutOfSeats());
+                seats = String.valueOf(suv.getAmountOfSeats());
                 vehicleCost = String.valueOf(suv.getCostOfTheVehicle());
                 maxSpeed = String.valueOf(suv.getMaxSpeed());
             } else {
@@ -140,8 +140,8 @@ public class FileWriter {
             lines.add(type + ","
                 + vehicle.getID() + ","
                 + vehicle.getModelo() + ","
-                + vehicle.isAviableInStorage() + ","
-                + vehicle.getYearlyCostOfMaintenace() + ","
+                + vehicle.isAvailableInStorage() + ","
+                + vehicle.getYearlyCostOfMaintenance() + ","
                 + seats + ","
                 + standingPassengers + ","
                 + vehicleCost + ","

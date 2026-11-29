@@ -152,8 +152,8 @@ public class FileReader {
             }
 
             vehicle.setID(id);
-            vehicle.setAviableInStorage(available);
-            vehicle.setYearlyCostOfMaintenace(maintenanceCost);
+            vehicle.setAvailableInStorage(available);
+            vehicle.setYearlyCostOfMaintenance(maintenanceCost);
             vehicles.add(vehicle);
         }
         return vehicles;

@@ -23,21 +23,12 @@ public class Warehouse {
         return ("ALMACEN-" + auxID);
     }
 
-    public String getId() {
-        return id;
-    }
+    public String getId() { return id; }
 
-    public Address getAddress() {
-        return address;
-    }
+    public Address getAddress() { return address; }
+    public void setAddress(Address address) { this.address = address; }
 
-    public List<Product> getProducts() {
-        return products;
-    }
-
-    public void setAddress(Address address) {
-        this.address = address;
-    }
+    public List<Product> getProducts() { return products; }
 
     public Product findProduct(String id) {
         for(Product i : this.products) {
@@ -66,25 +57,21 @@ public class Warehouse {
     public boolean removeFromProduct (String id, int amount) {
         Product target = findProduct(id);
         if(target != null) {
-            if(target.withDrawAmount(amount)) {
-                return true;
-            }
+            return target.withDrawAmount(amount);
         }
         return false;
     }
 
-    public boolean removeAllProduct(String id) {
+    public void removeAllProduct(String id) {
         Product target = findProduct(id);
         if(target != null) {
             products.remove(target);
-            return true;
         }
-        return false;
     }
 
     public void showProducts() {
         if(products.isEmpty()) {
-            System.out.println("\tEl almacen se encuentra vacio");
+            System.out.print("\tEl almacén se encuentra vacio\n");
             return;
         }
 
@@ -97,14 +84,12 @@ public class Warehouse {
         }
     }
 
-    public void showAddress() {
-        address.showAddress();
-    }
+    public void showAddress() { address.showAddress(); }
 
     public void showWarehouse() {
-        System.out.println("\tID : "+id);
+        System.out.printf("\tID: %s\n", id);
         address.showAddress();
-        System.out.println("\n\tP R O D U C T O S :");
+        System.out.print("\n\tP R O D U C T O S :\n");
         showProducts();
     }
 
@@ -123,7 +108,5 @@ public class Warehouse {
         return coincidences;
     }
 
-    public boolean isEmpty() {
-        return products.isEmpty() ? true : false;
-    }
+    public boolean isEmpty() { return products.isEmpty(); }
 }

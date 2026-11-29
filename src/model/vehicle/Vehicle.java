@@ -5,7 +5,7 @@ public abstract class Vehicle{
     private boolean availableInStorage;
     private int yearlyCostOfMaintenance;
 
-    public Vehicle(String modelo){
+    public Vehicle(String modelo) {
         this.ID = generateID();
         this.modelo = modelo;
         this.availableInStorage = true;
@@ -15,54 +15,32 @@ public abstract class Vehicle{
     protected abstract String generateID();
     protected abstract void calculateCostOfMaintenance();
 
-    public void showVehicle(){
-        System.out.println("ID: "+getID()+"  |  "+getModelo());
+    public void showVehicle() {
+        System.out.print("\tID: "+getID()+"  |  "+getModelo()+"\n");
     }
 
-    public void showDetailedVehicle(){
+    public void showDetailedVehicle() {
         showVehicle();
         if(availableInStorage){
             System.out.println("\tSe encuentra disponible en el almacén");
         }else{
             System.out.println("\tNo se encuentra disponible en el almacén");
         }
-        System.out.print("\tEl costo anual de mantenimiento es: "+getYearlyCostOfMaintenace());
+        System.out.print("\tEl costo anual de mantenimiento es: "+ getYearlyCostOfMaintenance()+"\n");
     }
 
-    public String getID() {
-        return ID;
-    }
-    public void setID(String iD) {
-        ID = iD;
-    }
-    public String getModelo() {
-        return modelo;
-    }
-    public void setModelo(String modelo) {
-        this.modelo = modelo;
-    }
-    public boolean isAviable() {
-        return availableInStorage;
-    }
-    public void setAviable(boolean aviableInStorage) {
-        this.availableInStorage = aviableInStorage;
-    }
-
-    public boolean isAviableInStorage() {
-        return availableInStorage;
-    }
-
-    public void setAviableInStorage(boolean aviableInStorage) {
-        this.availableInStorage = aviableInStorage;
-    }
-
-    public int getYearlyCostOfMaintenace() {
-        return yearlyCostOfMaintenance;
-    }
-
-    public void setYearlyCostOfMaintenace(int yearlyCostOfMaintenace) {
-        this.yearlyCostOfMaintenance = yearlyCostOfMaintenace;
-    }
+    public String getID() { return ID; }
+    public void setID(String iD) { ID = iD; }
     
-    
+    public String getModelo() { return modelo; }
+    public void setModelo(String modelo) { this.modelo = modelo; }
+
+    public boolean isAvailable() { return availableInStorage; }
+    public void setAvailable(boolean availableInStorage) { this.availableInStorage = availableInStorage; }
+
+    public boolean isAvailableInStorage() { return availableInStorage; }
+    public void setAvailableInStorage(boolean availableInStorage) { this.availableInStorage = availableInStorage; }
+
+    public int getYearlyCostOfMaintenance() { return yearlyCostOfMaintenance; }
+    public void setYearlyCostOfMaintenance(int yearlyCostOfMaintenance) { this.yearlyCostOfMaintenance = yearlyCostOfMaintenance; }
 }

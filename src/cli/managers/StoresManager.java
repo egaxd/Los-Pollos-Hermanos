@@ -8,17 +8,24 @@ import util.Print;
 import util.Reader;
 
 public class StoresManager {
+
+    private static void header(String title) {
+        System.out.print("\n\t" + title + "\n");
+        System.out.print("\t------------------------------------------\n\n");
+    }
+
     public static Reader scan = new Reader();
 
     public static void showWarehouses(List <Warehouse> almacenes) {
+        header("SHOW WAREHOUSES");
         if(almacenes.isEmpty()){
-            System.out.println("\tNo hay ningun almacen registrado actualmente");
+            System.out.print("\tNo hay ningun almacen registrado actualmente\n");
             return;
         }
         
         for(Warehouse warehouse : almacenes) {
             warehouse.showWarehouse();
-            System.out.println("-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-");
+            System.out.print("\t-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-\n");
         }
     }
 
@@ -34,8 +41,9 @@ public class StoresManager {
     }
 
     public static void selectionOfWarehouse(List <Warehouse> almacenes) {
+        header("SELECT WAREHOUSE");
         if(almacenes.isEmpty()){
-            System.out.println("\tError: Cree un almacen para poder seleccionarlo");
+            System.out.print("\tError: Cree un almacen para poder seleccionarlo\n");
             return;
         }
 
@@ -48,7 +56,7 @@ public class StoresManager {
             almacen = findWarehouse(almacenes, id);
 
             if(almacen == null) {
-                System.out.println("\tNo existe ningun almacen con ese ID");
+                System.out.print("\tNo existe ningun almacen con ese ID\n");
             } else {
                 boolean repeat = true;
 
@@ -67,7 +75,7 @@ public class StoresManager {
                         }
                         case 2 -> {
                             if(almacen.isEmpty()) {
-                                System.out.println("\tAlmacen vacio: Agregue productos para poder buscarlos");
+                                System.out.print("\tAlmacen vacio: Agregue productos para poder buscarlos\n");
                                 break;
                             }
 
@@ -76,15 +84,15 @@ public class StoresManager {
                                 String productoID;
                                 Product producto;
 
-                                System.out.println("\n\tBUSCAR UN PRODUCTO");
-                                System.out.println("----------------------------------------");
+                                System.out.print("\n\tBUSCAR UN PRODUCTO\n");
+                                System.out.print("\t----------------------------------------\n");
                                 System.out.print("\tIngrese el ID del elemento a buscar: ");
                                 productoID = scan.readString();
                                 producto = almacen.findProduct(productoID);
                                 if(producto != null) {
                                     System.out.println(producto);
                                 } else {
-                                    System.out.println("\tNo existe un producto con ese ID");
+                                    System.out.print("\tNo existe un producto con ese ID\n");
                                 }
                                 System.out.print("\n\t¿Desea ingresar otro ID? (Y/N): ");
                                 if(!scan.confirmationReader())
@@ -94,10 +102,10 @@ public class StoresManager {
                         case 3 -> {
                             do{
                                 int addOp;
-                                System.out.println("\n\tAGREGAR UN PRODUCTO");
-                                System.out.println("----------------------------------------");
-                                System.out.println("\t1. Agregar a un producto");
-                                System.out.println("\t2. Ingresar un nuevo producto");
+                                System.out.print("\n\tAGREGAR UN PRODUCTO\n");
+                                System.out.print("\t----------------------------------------\n");
+                                System.out.print("\t1. Agregar a un producto\n");
+                                System.out.print("\t2. Ingresar un nuevo producto\n");
                                 System.out.print("\tSeleccione una opcion: ");
                                 addOp = scan.readInt();
                                 while(addOp < 1 || addOp > 2) {
@@ -107,7 +115,7 @@ public class StoresManager {
                                 switch(addOp) {
                                     case 1 -> {
                                         if(almacen.isEmpty()) {
-                                            System.out.println("\tAlmacen vacio, no es posible agregar a un producto");
+                                            System.out.print("\tAlmacen vacio, no es posible agregar a un producto\n");
                                             break;
                                         }
                                         String productoID;
@@ -122,9 +130,9 @@ public class StoresManager {
                                             System.out.print("\tIngrese la cantidad de producto a agregar: ");
                                             amount = scan.readInt(true);
                                             almacen.addProduct(productoID, amount);
-                                            System.out.println("\tProducto agregado");
+                                            System.out.print("\tProducto agregado\n");
                                         } else {
-                                            System.out.println("\tNo existe un producto con ese ID");
+                                            System.out.print("\tNo existe un producto con ese ID\n");
                                         }
                                     }
                                     case 2 -> {
@@ -150,12 +158,12 @@ public class StoresManager {
                                         product = new Product(name, description, amount, weightPerUnit);
                                         existence = almacen.findProduct(product.getId());
                                         if(existence != null && existence.getWeightPerUnit() != product.getWeightPerUnit()) {
-                                            System.out.println("\tError: Ya existe un producto con ese nombre y descripcion");
-                                            System.out.println("\tModifique estos campos para poder agregar el producto");
+                                            System.out.print("\tError: Ya existe un producto con ese nombre y descripcion\n");
+                                            System.out.print("\tModifique estos campos para poder agregar el producto\n");
                                             break;
                                         }
                                         almacen.addProduct(product);
-                                        System.out.println("\tProducto agregado exitosamente");
+                                        System.out.print("\tProducto agregado exitosamente\n");
                                     }
                                 }
                                 System.out.print("\t¿Desea agregar otro producto?(Y/N): ");
@@ -163,7 +171,7 @@ public class StoresManager {
                         }
                         case 4 -> {
                             if(almacen.isEmpty()) {
-                                System.out.println("\tAlmacen vacio, no es posible retirar productos");
+                                System.out.print("\tAlmacen vacio, no es posible retirar productos\n");
                                 break;
                             }
 
@@ -174,15 +182,15 @@ public class StoresManager {
                                 String productoID;
                                 Product producto;
 
-                                System.out.println("\n\tELIMINAR UN PRODUCTO");
-                                System.out.println("----------------------------------------");
+                                System.out.print("\n\tELIMINAR UN PRODUCTO\n");
+                                System.out.print("\t----------------------------------------\n");
                                 System.out.print("\tIngrese el ID del producto: ");
                                 productoID = scan.readString();
                                 producto = almacen.findProduct(productoID);
                                 if(producto != null){
                                     System.out.println(producto);
-                                    System.out.println("\n\t1. Retirar de un producto");
-                                    System.out.println("\t2. Eliminar producto");
+                                    System.out.print("\n\t1. Retirar de un producto\n");
+                                    System.out.print("\t2. Eliminar producto\n");
                                     System.out.print("\tSeleccione una opcion: ");
                                     delOp = scan.readInt();
                                     while(delOp < 1 || delOp > 2) {
@@ -197,23 +205,23 @@ public class StoresManager {
                                                 System.out.print("\tIngrese la cantidad a retirar: ");
                                                 amount = scan.readInt(true);
                                                 if(almacen.removeFromProduct(productoID, amount)) {
-                                                    System.out.println("\tProducto retirado exitosamente");
+                                                    System.out.print("\tProducto retirado exitosamente\n");
                                                 }
                                                 else {
-                                                    System.out.println("\tLa cantidad a retirar excede la cantidad existente de producto");
+                                                    System.out.print("\tLa cantidad a retirar excede la cantidad existente de producto\n");
                                                     System.out.print("\t¿Desea modificar la cantidad a retirar?(Y/N): ");
                                                     tryAgain = scan.confirmationReader();
                                                 }
                                             }while(tryAgain);
                                         } else {
-                                            System.out.println("\tEl producto seleccionado no cuenta con unidades para retirar");
+                                            System.out.print("\tEl producto seleccionado no cuenta con unidades para retirar\n");
                                         }
                                     } else {
                                         almacen.removeAllProduct(productoID);
-                                        System.out.println("\tProducto totalmente removido");
+                                        System.out.print("\tProducto totalmente removido\n");
                                     }
                                 } else {
-                                    System.out.println("\tNo existe un producto con ese ID");
+                                    System.out.print("\tNo existe un producto con ese ID\n");
                                 }
                                 if(!almacen.isEmpty()){
                                     System.out.print("\t¿Desea retirar otro producto?(Y/N): ");
@@ -223,15 +231,15 @@ public class StoresManager {
                         }
                         case 5 -> {
                             if(almacen.isEmpty()) {
-                                System.out.println("\tAlmacen vacio, no es posible modificar productos");
+                                System.out.print("\tAlmacen vacio, no es posible modificar productos\n");
                                 break;
                             }
 
                             String productoID;
                             Product producto;
                             do{
-                                System.out.println("\n\tMODIFICAR UN PRODUCTO");
-                                System.out.println("----------------------------------------");
+                                System.out.print("\n\tMODIFICAR UN PRODUCTO\n");
+                                System.out.print("\t----------------------------------------\n");
                                 System.out.print("\tIngrese el ID del producto a modificar: ");
                                 productoID = scan.readString();
                                 producto = almacen.findProduct(productoID);
@@ -239,12 +247,12 @@ public class StoresManager {
                                     do{
                                         System.out.println(producto);
                                         int modOp;
-                                        System.out.println("\n\t1. Modificar cantidad");
-                                        System.out.println("\t2. Modificar peso por unidad");
+                                        System.out.print("\n\t1. Modificar cantidad\n");
+                                        System.out.print("\t2. Modificar peso por unidad\n");
                                         System.out.print("\tSeleccione una opcion: ");
                                         modOp = scan.readInt();
                                         while(modOp < 1 || modOp > 2) {
-                                            System.out.println("\tPor favor, seleccione una opción válida: ");
+                                            System.out.print("\tPor favor, seleccione una opción válida: \n");
                                             modOp = scan.readInt();
                                         }
                                         if(modOp == 1) {
@@ -252,7 +260,7 @@ public class StoresManager {
                                             System.out.print("\tIngrese la nueva cantidad: ");
                                             amount = scan.readInt(true);
                                             producto.setAmount(amount);
-                                            System.out.println("\tCantidad actualizada");
+                                            System.out.print("\tCantidad actualizada\n");
                                         } else {
                                             double weightPerUnit;
                                             System.out.print("\tIngrese el nuevo peso: ");
@@ -262,12 +270,12 @@ public class StoresManager {
                                                 weightPerUnit = scan.readDouble(true);
                                             }
                                             producto.setWeightPerUnit(weightPerUnit);
-                                            System.out.println("\tPeso por unidad actualizado");
+                                            System.out.print("\tPeso por unidad actualizado\n");
                                         }
                                         System.out.print("\t¿Desea modificar otra caracteristica?(Y/N): ");
                                     }while(scan.confirmationReader());
                                 } else {
-                                    System.out.println("\tNo existe un producto con ese ID");
+                                    System.out.print("\tNo existe un producto con ese ID\n");
                                 }
                                 System.out.print("\t¿Desea modificar otro producto?(Y/N): ");
                             }while(scan.confirmationReader());
@@ -280,10 +288,11 @@ public class StoresManager {
             }
             System.out.print("\t¿Desea ingresar otro ID? (Y/N): ");  
         }while(scan.confirmationReader());
-        System.out.println("\tRegresando al menu de almacenes...");
+        System.out.print("\tRegresando al menu de almacenes...\n");
     }
 
     public static void newWarehouse(List<Warehouse> almacenes) {
+        header("ADD WAREHOUSE");
         String street;
         int number;
         String suburb;
@@ -291,32 +300,33 @@ public class StoresManager {
         String city;
         String phoneNumber;
         Address address;
-        System.out.println("\n\tIngrese la calle donde se ubica el nuevo almacen");
+        System.out.print("\n\tIngrese la calle donde se ubica el nuevo almacen\n");
         System.out.print("\t");
         street = scan.readString();
-        System.out.println("\tIngrese el numero exterior");
+        System.out.print("\tIngrese el numero exterior\n");
         System.out.print("\t");
         number = scan.readInt(true);
-        System.out.println("\tIngrese el suburbio donde esta ubicado");
+        System.out.print("\tIngrese el suburbio donde esta ubicado\n");
         System.out.print("\t");
         suburb = scan.readString();
-        System.out.println("\tIngrese codigo postal");
+        System.out.print("\tIngrese codigo postal\n");
         System.out.print("\t");
         zipCode = scan.readString();
-        System.out.println("\tIngrese la ciudad donde esta ubicado");
+        System.out.print("\tIngrese la ciudad donde esta ubicado\n");
         System.out.print("\t");
         city = scan.readString();
-        System.out.println("\tIngrese el numero de telefono");
+        System.out.print("\tIngrese el numero de telefono\n");
         System.out.print("\t");
         phoneNumber = scan.readString();
         address = new Address(street, number, suburb, zipCode, city, phoneNumber);
         almacenes.add(new Warehouse(address));
-        System.out.println("\tAlmacen creado exitosamente");
+        System.out.print("\tAlmacen creado exitosamente\n");
     }
 
     public static void deleteWarehouse(List<Warehouse> almacenes) {
+        header("DELETE WAREHOUSE");
         if(almacenes.isEmpty()) {
-            System.out.println("\tNo hay ningun almacen registrado actualmente");
+            System.out.print("\tNo hay ningun almacen registrado actualmente\n");
             return;
         } 
 
@@ -331,21 +341,22 @@ public class StoresManager {
 
             if(warehouse != null) {
                 almacenes.remove(warehouse);
-                System.out.println("\tEl almacen ha sido eliminado exitosamente");
+                System.out.print("\tEl almacen ha sido eliminado exitosamente\n");
             } else {
-                System.out.println("\tNo hay ningun almacen registrado con ese ID");
+                System.out.print("\tNo hay ningun almacen registrado con ese ID\n");
             }
 
             if(!almacenes.isEmpty()){
-                System.out.println("\t¿Desea eliminar otro almacen?(Y/N)");
+                System.out.print("\t¿Desea eliminar otro almacen?(Y/N)\n");
                 again = scan.confirmationReader();
             } 
         }while(again && !almacenes.isEmpty());
     }
 
     public static void searchProduct(List<Warehouse> almacenes) {
+        header("SEARCH PRODUCT");
         if(almacenes.isEmpty()) {
-            System.out.println("\tError, no hay ningun almacen registrado actualmente");
+            System.out.print("\tError, no hay ningun almacen registrado actualmente\n");
             return;
         } 
 
@@ -363,12 +374,12 @@ public class StoresManager {
                     count++;
                     System.out.println(product);
                 }
-                System.out.println("---------------------------------");
+                System.out.print("\t---------------------------------\n");
             }
         }
 
         if (count == 0) {
-            System.out.println("\tNo se encontro ningun producto con ese nombre");
+            System.out.print("\tNo se encontro ningun producto con ese nombre\n");
         }
     }
 }

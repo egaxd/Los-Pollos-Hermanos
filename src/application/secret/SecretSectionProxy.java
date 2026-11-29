@@ -16,10 +16,9 @@ public class SecretSectionProxy implements SecretSection {
 
     @Override
     public void open() throws IOException {
-        boolean firstValidation = validateWord("Validación 1 de 2: ");
-        boolean secondValidation = validateWord("Validación 2 de 2: ");
+        boolean secondValidation = validateWord();
 
-        if (!firstValidation || !secondValidation) {
+        if (!secondValidation) {
             System.out.print("\tAcceso denegado. La palabra de acceso no coincide.\n");
             return;
         }
@@ -27,8 +26,8 @@ public class SecretSectionProxy implements SecretSection {
         realSection.open();
     }
 
-    private boolean validateWord(String prompt) {
-        System.out.print("\t" + prompt + "Ingrese la palabra de acceso: ");
+    private boolean validateWord() {
+        System.out.print("\tValidación 2 de 2: Ingrese la palabra de acceso: ");
         return ACCESS_WORD.equals(scan.readString());
     }
 }

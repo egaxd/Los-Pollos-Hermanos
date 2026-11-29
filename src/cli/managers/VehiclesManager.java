@@ -14,7 +14,7 @@ public class VehiclesManager {
 
     private static void header(String title) {
         System.out.print("\n\t" + title + "\n");
-        System.out.print("\t------------------------------------------\n\n");
+        System.out.print("\t------------------------------------------\n");
     }
 
     public static void createNewVehicle(Reader scan, List <Vehicle> vehiculosAlmacenados){
@@ -46,8 +46,8 @@ public class VehiclesManager {
         }
     }
 
-    private static Vehicle createNewSprinter(Reader scan){
-        System.out.print("\tIntroduce el modelo del vehículo:");
+    private static Vehicle createNewSprinter(Reader scan) {
+        System.out.print("\tIntroduce el modelo del vehículo: ");
         String name = scan.readString();
         System.out.print("\tIntroduce la cantidad de asientos: ");
         int asientos = scan.readInt(true);
@@ -55,11 +55,12 @@ public class VehiclesManager {
         int parados = scan.readInt(true);
         System.out.print("\tIntroduce el costo del vehículo: ");
         int costo = scan.readInt(true);
-        Sprinter nuevo = new Sprinter(name, parados, costo, asientos);
-        return nuevo;
+
+        return new Sprinter(name, parados, costo, asientos);
     }
-    private static Vehicle createNewSUV(Reader scan){
-        System.out.print("\tIntroduce el modelo del vehículo:");
+
+    private static Vehicle createNewSUV(Reader scan) {
+        System.out.print("\tIntroduce el modelo del vehículo: ");
         String name = scan.readString();
         System.out.print("\tIntroduce la cantidad de asientos: ");
         int asientos = scan.readInt(1,4);
@@ -67,38 +68,35 @@ public class VehiclesManager {
         int costo = scan.readInt(true);
         System.out.print("\tIntroduce la velocidad máxima: ");
         int maxSpeed = scan.readInt(true);
-        SUV nuevo = new SUV(name, asientos, maxSpeed, costo);
-        return nuevo;
+
+        return new SUV(name, asientos, maxSpeed, costo);
     }
-    private static Vehicle createNewTruck(Reader scan){
-        System.out.print("\tIntroduce el modelo del vehículo:");
+    private static Vehicle createNewTruck(Reader scan) {
+        System.out.print("\tIntroduce el modelo del vehículo: ");
         String name = scan.readString();
-        System.out.print("\tIntroduce la cantidad máxima de mercancia que puede transportar (kg): ");
+        System.out.print("\tIntroduce la cantidad máxima de mercancía que puede transportar (kg): ");
         int carga = scan.readInt(true);
         System.out.print("\tIntroduce si cuenta con permisos para cruzar a México (yes/no): ");
         boolean permisos = scan.confirmationReader();
-        Truck nuevo = new Truck(name, permisos, carga);
-        return nuevo;
+
+        return new Truck(name, permisos, carga);
     }
 
-    public static void deleteVehicle(Reader scan, List <Vehicle> vehiculosAlmacenados){
+    public static void deleteVehicle(Reader scan, List <Vehicle> vehiculosAlmacenados) {
         header("DELETE VEHICLE");
-        if(vehiculosAlmacenados.isEmpty()){
+        if(vehiculosAlmacenados.isEmpty()) {
             System.out.print("\tAun no existe ningún vehículo almacenado\n");
             return;
         }
-        System.out.print("\tIntroduce el ID del vehículo a eliminar:");
+        System.out.print("\tIntroduce el ID del vehículo a eliminar: ");
         String id = scan.readString();
         Vehicle aux = buscarPorId(vehiculosAlmacenados, id.strip().toUpperCase());
         if(aux == null){
             System.out.print("\tNo existe un vehículo con ese ID\n");
-            return;
-        }else{
+        } else {
             vehiculosAlmacenados.remove(aux);
             System.out.print("\tVehículo eliminado con éxito\n");
         }
-        return;
-        
     }
 
     public static Vehicle buscarPorId(List<Vehicle> lista, String idBuscado) {
@@ -121,101 +119,104 @@ public class VehiclesManager {
     return null;
 }
 
-    public static void showAllVehicles(Reader scan, List <Vehicle> vehiculosAlmacenados){
+    public static void showAllVehicles(Reader scan, List <Vehicle> vehiculosAlmacenados) {
         header("SHOW VEHICLES");
-        if(vehiculosAlmacenados.isEmpty()){
+        if(vehiculosAlmacenados.isEmpty()) {
             System.out.print("\tAun no existe ningún vehículo almacenado\n");
             return;
         }
         System.out.print("\t¿Que deseas mostrar?\n");
         System.out.print("\t1. Solo ID y modelo\n");
         System.out.print("\t2. Toda la información de cada vehículo\n");
-        System.out.print("\t3. Cancelar\n");
-        int op= scan.readInt();
+        System.out.print("\t3. Cancelar\n\n");
+        System.out.print("\tPor favor, seleccione una opción: ");
+        System.out.print("\n\n");
+        int op = scan.readInt();
         switch (op) {
-            case 1->{
-                for(Vehicle aux : vehiculosAlmacenados){
-                aux.showVehicle();}
+            case 1-> {
+                for(Vehicle aux : vehiculosAlmacenados) {
+                    aux.showVehicle();
+                }
             }
-            case 2->{
-                for(Vehicle aux : vehiculosAlmacenados){
-                aux.showDetailedVehicle();}
+            case 2-> {
+                for(Vehicle aux : vehiculosAlmacenados) {
+                    aux.showDetailedVehicle();
+                }
             }
-            case 3->{}
-            default->{
+            case 3-> {}
+            default-> {
                 System.out.print("\tOpción inválida, cancelando operación\n");
             }
         }
     }
 
-    public static void editVehicleData(Reader scan, List <Vehicle> vehiculosAlmacenados){
+    public static void editVehicleData(Reader scan, List <Vehicle> vehiculosAlmacenados) {
         header("EDIT VEHICLE");
-        if(vehiculosAlmacenados.isEmpty()){
+        if(vehiculosAlmacenados.isEmpty()) {
             System.out.print("\tAun no existe ningún vehículo almacenado\n");
             return;
         }
         System.out.print("\tIntroduce el ID del vehículo que deseas editar su información\n");
-        String idAux= scan.readString();
-        Vehicle vehiculo= buscarPorId(vehiculosAlmacenados, idAux.strip().toUpperCase());
-        if(vehiculo==null){
-            System.out.print("\tNo se encontró un vehículo con ese ID\n");
-            System.out.print("\t¿Deseas volver a intentarlo? (yes/no)\n");
-            boolean tryAgain = scan.confirmationReader();
-            if(tryAgain)editVehicleData(scan, vehiculosAlmacenados);
-            return;
-        }
-        if (vehiculo instanceof Sprinter sprinter) {
-            editSprinter(scan, sprinter);
-        } else if (vehiculo instanceof SUV suv) {
-            editSUV(scan, suv);
-        } else if (vehiculo instanceof Truck truck) {
-            editTruck(scan, truck);
+        String idAux = scan.readString();
+        Vehicle vehiculo = buscarPorId(vehiculosAlmacenados, idAux.strip().toUpperCase());
+
+        switch (vehiculo) {
+            case null -> {
+                System.out.print("\tNo se encontró un vehículo con ese ID\n");
+                System.out.print("\t¿Deseas volver a intentarlo? (yes/no)\n");
+                boolean tryAgain = scan.confirmationReader();
+                if (tryAgain) editVehicleData(scan, vehiculosAlmacenados);
+            }
+            case Sprinter sprinter -> editSprinter(scan, sprinter);
+            case SUV suv -> editSUV(scan, suv);
+            case Truck truck -> editTruck(scan, truck);
+            default -> {}
         }
     }
 
     private static void editSprinter(Reader scan, Sprinter sprinter) {
-    boolean editing = true;
-    while (editing) {
-        System.out.print("\n\t--- Editando Sprinter ---\n");
-        sprinter.showDetailedVehicle();
-        System.out.print("\n\t¿Qué campo deseas modificar?\n");
-        System.out.print("\t1. Modelo\n");
-        System.out.print("\t2. Disponibilidad en almacén\n");
-        System.out.print("\t3. Cantidad de asientos\n");
-        System.out.print("\t4. Personas que pueden viajar de pie\n");
-        System.out.print("\t5. Costo del vehículo\n");
-        System.out.print("\t6. Terminar edición\n");
-        System.out.print("\tSeleccione una opción: ");
+        boolean editing = true;
+        while (editing) {
+            System.out.print("\n\t--- Editando Sprinter ---\n");
+            sprinter.showDetailedVehicle();
+            System.out.print("\n\t¿Qué campo deseas modificar?\n");
+            System.out.print("\t1. Modelo\n");
+            System.out.print("\t2. Disponibilidad en almacén\n");
+            System.out.print("\t3. Cantidad de asientos\n");
+            System.out.print("\t4. Personas que pueden viajar de pie\n");
+            System.out.print("\t5. Costo del vehículo\n");
+            System.out.print("\t6. Terminar edición\n");
+            System.out.print("\tSeleccione una opción: ");
 
-        int op = scan.readInt(1, 6);
-        switch (op) {
-            case 1 -> {
-                System.out.print("\tIntroduce el nuevo modelo: ");
-                sprinter.setModelo(scan.readString());
+            int op = scan.readInt(1, 6);
+            switch (op) {
+                case 1 -> {
+                    System.out.print("\tIntroduce el nuevo modelo: ");
+                    sprinter.setModelo(scan.readString());
+                }
+                case 2 -> {
+                    System.out.print("\t¿El vehículo está disponible en almacén? (yes/no): ");
+                    sprinter.setAvailableInStorage(scan.confirmationReader());
+                }
+                case 3 -> {
+                    System.out.print("\tIntroduce la nueva cantidad de asientos: ");
+                    sprinter.setAmountOfSeats(scan.readInt(true));
+                    sprinter.calculateCostOfMaintenance();
+                }
+                case 4 -> {
+                    System.out.print("\tIntroduce la nueva cantidad de personas de pie: ");
+                    sprinter.setPeopleCanTravelStandUp(scan.readInt(true));
+                    sprinter.calculateCostOfMaintenance();
+                }
+                case 5 -> {
+                    System.out.print("\tIntroduce el nuevo costo del vehículo: ");
+                    sprinter.setCostOfTheVehicle(scan.readInt(true));
+                    sprinter.calculateCostOfMaintenance();
+                }
+                case 6 -> editing = false;
             }
-            case 2 -> {
-                System.out.print("\t¿El vehículo está disponible en almacén? (yes/no): ");
-                sprinter.setAvailableInStorage(scan.confirmationReader());
-            }
-            case 3 -> {
-                System.out.print("\tIntroduce la nueva cantidad de asientos: ");
-                sprinter.setAmountOfSeats(scan.readInt(true));
-                sprinter.calculateCostOfMaintenance();
-            }
-            case 4 -> {
-                System.out.print("\tIntroduce la nueva cantidad de personas de pie: ");
-                sprinter.setPeopleCanTravelStandUp(scan.readInt(true));
-                sprinter.calculateCostOfMaintenance();
-            }
-            case 5 -> {
-                System.out.print("\tIntroduce el nuevo costo del vehículo: ");
-                sprinter.setCostOfTheVehicle(scan.readInt(true));
-                sprinter.calculateCostOfMaintenance();
-            }
-            case 6 -> editing = false;
         }
     }
-}
 
     private static void editSUV(Reader scan, SUV suv) {
         boolean editing = true;
@@ -297,6 +298,4 @@ public class VehiclesManager {
             }
         }
     }
-
-    
 }

@@ -71,7 +71,7 @@ public class Warehouse {
 
     public void showProducts() {
         if(products.isEmpty()) {
-            System.out.print("\tEl almacén se encuentra vacio\n");
+            System.out.print("\tEl almacén se encuentra vacío\n");
             return;
         }
 

@@ -16,10 +16,10 @@ public class Truck extends Vehicle implements TransportVehicle {
     @Override 
     public void showDetailedVehicle(){
         super.showDetailedVehicle();
-        System.out.print("\tPuede cargar un total de "+getMaxLoad()+" [kg]\n");
+        System.out.print("\t\tPuede cargar un total de "+getMaxLoad()+" [kg]\n\n");
 
         if(canCrossToMexico) {
-            System.out.print("\tTiene permiso para cruzar la frontera con México\n");
+            System.out.print("\t\tTiene permiso para cruzar la frontera con México\n\n");
         }
     }
 

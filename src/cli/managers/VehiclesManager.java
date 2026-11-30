@@ -84,7 +84,7 @@ public class VehiclesManager {
 
     public static void deleteVehicle(Reader scan, List <Vehicle> vehiculosAlmacenados) {
         header("DELETE VEHICLE");
-        if(vehiculosAlmacenados.isEmpty()) {
+        if(vehiculosAlmacenados.stream().noneMatch(Vehicle::isActive)) {
             System.out.print("\tAun no existe ningún vehículo almacenado\n");
             return;
         }
@@ -94,8 +94,8 @@ public class VehiclesManager {
         if(aux == null){
             System.out.print("\tNo existe un vehículo con ese ID\n");
         } else {
-            vehiculosAlmacenados.remove(aux);
-            System.out.print("\tVehículo eliminado con éxito\n");
+            aux.setActive(false);
+            System.out.print("\tVehículo desactivado con éxito\n");
         }
     }
 
@@ -109,7 +109,7 @@ public class VehiclesManager {
         int comparacion = actual.getID().compareTo(idBuscado);
 
         if (comparacion == 0) {
-            return actual; 
+            return actual.isActive() ? actual : null;
         } else if (comparacion < 0) {
             inicio = medio + 1;
         } else {
@@ -121,7 +121,7 @@ public class VehiclesManager {
 
     public static void showAllVehicles(Reader scan, List <Vehicle> vehiculosAlmacenados) {
         header("SHOW VEHICLES");
-        if(vehiculosAlmacenados.isEmpty()) {
+        if(vehiculosAlmacenados.stream().noneMatch(Vehicle::isActive)) {
             System.out.print("\tAun no existe ningún vehículo almacenado\n");
             return;
         }
@@ -130,17 +130,17 @@ public class VehiclesManager {
         System.out.print("\t2. Toda la información de cada vehículo\n");
         System.out.print("\t3. Cancelar\n\n");
         System.out.print("\tPor favor, seleccione una opción: ");
-        System.out.print("\n\n");
+        System.out.print("\n");
         int op = scan.readInt();
         switch (op) {
             case 1-> {
                 for(Vehicle aux : vehiculosAlmacenados) {
-                    aux.showVehicle();
+                    if (aux.isActive()) aux.showVehicle();
                 }
             }
             case 2-> {
                 for(Vehicle aux : vehiculosAlmacenados) {
-                    aux.showDetailedVehicle();
+                    if (aux.isActive()) aux.showDetailedVehicle();
                 }
             }
             case 3-> {}
@@ -152,7 +152,7 @@ public class VehiclesManager {
 
     public static void editVehicleData(Reader scan, List <Vehicle> vehiculosAlmacenados) {
         header("EDIT VEHICLE");
-        if(vehiculosAlmacenados.isEmpty()) {
+        if(vehiculosAlmacenados.stream().noneMatch(Vehicle::isActive)) {
             System.out.print("\tAun no existe ningún vehículo almacenado\n");
             return;
         }

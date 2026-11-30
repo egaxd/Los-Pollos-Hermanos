@@ -8,15 +8,16 @@ public class Truck extends Vehicle implements TransportVehicle {
     private static int vehiclesCreated;
 
     public Truck(String modelo, boolean canCrossToMexico, int maxLoad) {
+        super(modelo);
         this.canCrossToMexico=canCrossToMexico;
         this.maxLoad = maxLoad;
-        super(modelo);
+        calculateCostOfMaintenance();
     }
 
     @Override 
     public void showDetailedVehicle(){
         super.showDetailedVehicle();
-        System.out.print("\t\tPuede cargar un total de "+getMaxLoad()+" [kg]\n\n");
+        System.out.print("\t\tPuede cargar un total de "+getMaxLoad()+" [kg]\n");
 
         if(canCrossToMexico) {
             System.out.print("\t\tTiene permiso para cruzar la frontera con México\n\n");
@@ -52,4 +53,8 @@ public class Truck extends Vehicle implements TransportVehicle {
     public void setCanCrossToMexico(boolean canCrossToMexico) { this.canCrossToMexico = canCrossToMexico; }
 
     public static int getVehiclesCreated() { return vehiclesCreated; }
+
+    public static void restoreVehiclesCreated(int count) {
+        vehiclesCreated = Math.max(vehiclesCreated, count);
+    }
 }

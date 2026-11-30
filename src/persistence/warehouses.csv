@@ -1,4 +1,4 @@
-warehouse_id,street,number,suburb,zip_code,city,phone_number
-ALMACEN-01,Central Avenue SW,1201,South Valley,87105,Albuquerque NM,5055550201
-ALMACEN-02,Cerrillos Road,425,San Mateo,87505,Santa Fe NM,5055550202
-ALMACEN-03,Main Street,1800,Mesilla,88005,Las Cruces NM,5755550203
+warehouse_id,street,number,suburb,zip_code,city,phone_number,active,address_active
+ALMACEN-01,Central Avenue SW,1201,South Valley,87105,Albuquerque NM,5055550201,true,true
+ALMACEN-02,Cerrillos Road,425,San Mateo,87505,Santa Fe NM,5055550202,true,true
+ALMACEN-03,Main Street,1800,Mesilla,88005,Las Cruces NM,5755550203,true,true

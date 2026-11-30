@@ -71,7 +71,7 @@ Los campos se separan por comas; actualmente el lector no admite comas dentro de
 
 ## Documentación y video
 
-- [Reporte LaTeX](report/report.tex)
-- [Enlace al video explicativo](videoExplicativo.txt)
+- [Reporte LaTeX](report/report.pdf)
+- [Enlace al video explicativo](https://youtu.be/x2vxG_n0Dek)
 
 El reporte incluye el análisis de requisitos, los conceptos de POO, los patrones Facade y Proxy, la persistencia y el estado observado de las funciones.

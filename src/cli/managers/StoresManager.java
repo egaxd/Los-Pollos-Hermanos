@@ -18,14 +18,13 @@ public class StoresManager {
 
     public static void showWarehouses(List <Warehouse> almacenes) {
         header("SHOW WAREHOUSES");
-        if(almacenes.stream().noneMatch(Warehouse::isActive)){
+        if(almacenes.isEmpty()){
             System.out.print("\tNo hay ningún almacén registrado actualmente\n");
             return;
         }
         
         System.out.println();
         for(Warehouse warehouse : almacenes) {
-            if (!warehouse.isActive()) continue;
             warehouse.showWarehouse();
             System.out.print("\t-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-\n\n\n");
         }
@@ -36,7 +35,7 @@ public class StoresManager {
             return null;
         }
         for(Warehouse warehouse: warehouses) {
-            if(warehouse.isActive() && warehouse.getId().equalsIgnoreCase(id.trim()))
+            if(warehouse.getId().equalsIgnoreCase(id.trim()))
                 return warehouse;
         }
         return null;
@@ -44,7 +43,7 @@ public class StoresManager {
 
     public static void selectionOfWarehouse(List <Warehouse> almacenes) {
         header("SELECT WAREHOUSE");
-        if(almacenes.stream().noneMatch(Warehouse::isActive)){
+        if(almacenes.isEmpty()){
             System.out.print("\tError: Cree un almacén para poder seleccionarlo\n");
             return;
         }
@@ -129,7 +128,7 @@ public class StoresManager {
                                         if(producto != null) {
                                             int amount;
                                             System.out.print(producto);
-                                            System.out.print("\n\tIngrese la cantidad de producto a agregar: ");
+                                            System.out.print("\tIngrese la cantidad de producto a agregar: ");
                                             amount = scan.readInt(true);
                                             almacen.addProduct(productoID, amount);
                                             System.out.print("\tProducto agregado\n");
@@ -250,10 +249,9 @@ public class StoresManager {
                                 System.out.println();
                                 if(producto != null) {
                                     do{
-                                        System.out.println();
                                         System.out.print(producto);
                                         int modOp;
-                                        System.out.print("\n\n\t1. Modificar cantidad\n");
+                                        System.out.print("\n\t1. Modificar cantidad\n");
                                         System.out.print("\t2. Modificar peso por unidad\n");
                                         System.out.print("\tSeleccione una opción: ");
                                         modOp = scan.readInt();
@@ -331,7 +329,7 @@ public class StoresManager {
 
     public static void deleteWarehouse(List<Warehouse> almacenes) {
         header("DELETE WAREHOUSE");
-        if(almacenes.stream().noneMatch(Warehouse::isActive)) {
+        if(almacenes.isEmpty()) {
             System.out.print("\tNo hay ningún almacén registrado actualmente\n");
             return;
         } 
@@ -348,23 +346,23 @@ public class StoresManager {
             System.out.println();
 
             if(warehouse != null) {
-                warehouse.setActive(false);
-                System.out.print("\tEl almacén ha sido desactivado exitosamente\n");
+                almacenes.remove(warehouse);
+                System.out.print("\tEl almacén ha sido eliminado exitosamente\n");
             } else {
                 System.out.print("\tNo hay ningún almacén registrado con ese ID\n");
             }
 
-            if(almacenes.stream().anyMatch(Warehouse::isActive)){
+            if(!almacenes.isEmpty()){
                 System.out.print("\t¿Desea eliminar otro almacen?(Y/N)\n");
                 System.out.print("\t");
                 again = scan.confirmationReader();
             } 
-        }while(again && almacenes.stream().anyMatch(Warehouse::isActive));
+        }while(again && !almacenes.isEmpty());
     }
 
     public static void searchProduct(List<Warehouse> almacenes) {
         header("SEARCH PRODUCT");
-        if(almacenes.stream().noneMatch(Warehouse::isActive)) {
+        if(almacenes.isEmpty()) {
             System.out.print("\tError, no hay ningún almacén registrado actualmente\n");
             return;
         } 
@@ -374,11 +372,9 @@ public class StoresManager {
         System.out.println("\n\tIngrese el nombre del elemento a buscar: ");
         System.out.print("\t");
         name = scan.readString();
-        System.out.println();
 
         System.out.println();
         for (Warehouse warehouse : almacenes) {
-            if (!warehouse.isActive()) continue;
             List<Product> coincidences = warehouse.findByName(name);
             if (!coincidences.isEmpty()) {
                 System.out.print("\t" + warehouse.getId()+"\n");

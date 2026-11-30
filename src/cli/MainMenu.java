@@ -24,7 +24,7 @@ public class MainMenu {
         do {
             Print.welcome();
             Print.mainMenu();
-            String option = scan.readString().strip();
+            String option = scan.readString();
             int intOption = -1;
 
             while (!option.equals("FR1NG")) {
@@ -35,11 +35,9 @@ public class MainMenu {
                         break;
                     }
                 } catch (NumberFormatException exception) {
-                    intOption = -1;
+                    System.out.print("\tPor favor, seleccione una opción válida: ");
+                    option = scan.readString();
                 }
-
-                System.out.print("\tPor favor, seleccione una opción válida: ");
-                option = scan.readString().strip();
             }
 
             switch (option) {

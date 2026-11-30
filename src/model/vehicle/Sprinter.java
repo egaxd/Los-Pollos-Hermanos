@@ -9,11 +9,10 @@ public class Sprinter extends Vehicle implements EmployedVehicle{
     private static int vehiclesCreated;
     
     public Sprinter(String model, int peopleCanTravelStandUp, int costOfTheVehicle, int amountOfSeats) {
-        super(model);
         this.costOfTheVehicle= costOfTheVehicle;
         this.peopleCanTravelStandUp = peopleCanTravelStandUp;
         this.amountOfSeats = amountOfSeats;
-        calculateCostOfMaintenance();
+        super(model);
     }
 
     @Override 
@@ -38,7 +37,7 @@ public class Sprinter extends Vehicle implements EmployedVehicle{
         setYearlyCostOfMaintenance(cost);
     }
     @Override
-    public int obtainMonthlyCleaningCost() {
+    public int obtainMonthyCleaningCost() {
         return 5* getAmountOfSeats()+(int)((100+2*getPeopleCanTravelStandUp())/10);
     }
 
@@ -51,9 +50,5 @@ public class Sprinter extends Vehicle implements EmployedVehicle{
     public int getCostOfTheVehicle() { return costOfTheVehicle; }
     public void setCostOfTheVehicle(int costOfTheVehicle) { this.costOfTheVehicle = costOfTheVehicle; }
 
-    public static int getVehiclesCreated() { return vehiclesCreated; }
-
-    public static void restoreVehiclesCreated(int count) {
-        vehiclesCreated = Math.max(vehiclesCreated, count);
-    }
+    public int getVehiclesCreated() { return vehiclesCreated; }
 }

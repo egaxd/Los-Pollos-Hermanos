@@ -43,7 +43,7 @@ public class ApplicationFacade {
         FileWriter.writeWarehouses(warehouses);
         FileWriter.writeProducts(warehouses);
         FileWriter.writeInventory(warehouses);
-        FileWriter.writeAddresses(branches);
+        FileWriter.writeAdresses(branches);
         FileWriter.writeBranches(branches);
     }
 

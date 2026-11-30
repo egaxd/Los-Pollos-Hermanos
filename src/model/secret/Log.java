@@ -14,8 +14,10 @@ public class Log {
     public void show() {
         if (earnings>0) {
             System.out.print("\tEl día: "+day+" hubo un ingreso de: "+earnings+"\n");
+        } else if (earnings < 0) {
+            System.out.print("\tEl día: "+day+" hubo una pérdida de: "+earnings+"\n");
         } else {
-            System.out.print("\tEl día: "+day+" hubo una perdida de: "+earnings+"\n");
+            System.out.print("\tEl día: "+day+" no hubo ganancias ni pérdidas.\n");
         }
         
     }

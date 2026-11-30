@@ -45,7 +45,7 @@ public class Print {
     //stores prints
     public static void storesMenu() {
         System.out.print("\n");
-        System.out.print("\tMENU ALMACÉNES:\n");
+        System.out.print("\tMENÚ ALMACENES:\n");
         System.out.print("------------------------------------------\n");
         System.out.print("\t1. Mostrar almacenes\n");
         System.out.print("\t2. Seleccionar un almacén\n");

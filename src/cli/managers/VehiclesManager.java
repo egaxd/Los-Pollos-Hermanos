@@ -130,7 +130,7 @@ public class VehiclesManager {
         System.out.print("\t2. Toda la información de cada vehículo\n");
         System.out.print("\t3. Cancelar\n\n");
         System.out.print("\tPor favor, seleccione una opción: ");
-        System.out.print("\n\n");
+        System.out.print("\n");
         int op = scan.readInt();
         switch (op) {
             case 1-> {

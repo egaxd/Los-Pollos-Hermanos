@@ -8,7 +8,7 @@ public class SUV extends Vehicle implements PersonalVehicle{
     private int maxSpeed;
     private static int vehiclesCreated;
 
-    public SUV (String modelo, int amountOfSeats, int maxSpeed, int costOfTheVehicle){
+    public SUV(String modelo, int amountOfSeats, int maxSpeed, int costOfTheVehicle) {
         super(validateModelAndSeats(modelo, amountOfSeats));
         this.amountOfSeats = amountOfSeats;
         this.maxSpeed=maxSpeed;

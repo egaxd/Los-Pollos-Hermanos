@@ -12,7 +12,7 @@ public class BranchesManager {
 
     private static void header(String title) {
         System.out.print("\n\t" + title + "\n");
-        System.out.print("------------------------------------------\n");
+        System.out.print("\t------------------------------------------\n");
     }
 
     private static Address readAddress() {

@@ -27,7 +27,7 @@ public class FileWriter {
         return result;
     }
 
-    public static void writeAdresses(List<Branch> branches) throws IOException {
+    public static void writeAddresses(List<Branch> branches) throws IOException {
         List<List<String>> rows = new ArrayList<>();
         rows.add(row("address_id", "street", "number", "suburb", "zip_code", "city", "phone_number", "active"));
         for (int i = 0; i < branches.size(); i++) {

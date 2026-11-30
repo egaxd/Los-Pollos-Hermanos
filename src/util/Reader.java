@@ -19,7 +19,7 @@ public class Reader {
                 num = Integer.parseInt(value.trim());
             } catch (NumberFormatException e) {
                 notApproved = true;
-                System.out.print("\tError: ingrese solo un número entero sin decimales: ");
+                System.out.print("\tError: ingrese solo un número enteros sin decimales: ");
             }
         } while (notApproved);
 
@@ -47,11 +47,11 @@ public class Reader {
             approved = true;
             num = readInt();
             if (num < lowLimitInclusive) {
-                System.out.print("\tError: ingrese un número mayor o igual a: " + lowLimitInclusive + ": ");
+                System.out.print("\tError: ingrese un número mayor o igual a: " + lowLimitInclusive);
                 approved = false;
             }
             if (highLimitInclusive < num) {
-                System.out.print("\tError: ingrese un número menor o igual a: " + highLimitInclusive + ": ");
+                System.out.print("\tError: ingrese un número menor o igual a: " + highLimitInclusive);
                 approved = false;
             }
         } while (!approved);
@@ -145,7 +145,7 @@ public class Reader {
 
         do {
             try {
-                fecha = scan.nextLine().strip();
+                fecha = scan.nextLine();
                 LocalDate.parse(fecha);
                 fechaV = true;
             } catch(DateTimeParseException e) {

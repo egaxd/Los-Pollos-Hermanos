@@ -28,6 +28,6 @@ public class SecretSectionProxy implements SecretSection {
 
     private boolean validateWord() {
         System.out.print("\tValidación 2 de 2: Ingrese la palabra de acceso: ");
-        return ACCESS_WORD.equals(scan.readString().strip());
+        return ACCESS_WORD.equals(scan.readString());
     }
 }

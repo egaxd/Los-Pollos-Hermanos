@@ -10,34 +10,12 @@ public class Warehouse {
     private static int numOfWareHouses = 0;
     private final String id;
     private Address address;
-    private boolean active;
     private final ArrayList<Product> products = new ArrayList<>();
 
     public Warehouse(Address address) {
-        this(address, null);
-    }
-
-    public Warehouse(Address address, String restoredId) {
+        numOfWareHouses ++;
         this.address = address;
-        this.active = true;
-        if (restoredId == null || restoredId.isBlank()) {
-            numOfWareHouses++;
-            this.id = generarID();
-        } else {
-            this.id = restoredId;
-            int restoredNumber = warehouseNumber(restoredId);
-            numOfWareHouses = Math.max(numOfWareHouses, restoredNumber);
-        }
-    }
-
-    private static int warehouseNumber(String id) {
-        int separator = id.lastIndexOf('-');
-        if (separator < 0 || separator == id.length() - 1) return 0;
-        try {
-            return Integer.parseInt(id.substring(separator + 1));
-        } catch (NumberFormatException exception) {
-            return 0;
-        }
+        this.id = generarID();
     }
 
     private String generarID() {
@@ -50,14 +28,11 @@ public class Warehouse {
     public Address getAddress() { return address; }
     public void setAddress(Address address) { this.address = address; }
 
-    public boolean isActive() { return active; }
-    public void setActive(boolean active) { this.active = active; }
-
     public List<Product> getProducts() { return products; }
 
     public Product findProduct(String id) {
         for(Product i : this.products) {
-            if(i.isActive() && id != null && id.trim().equalsIgnoreCase(i.getId().trim()))
+            if(id.equalsIgnoreCase(i.getId().trim()))
                 return i;
         }
         return null;
@@ -68,14 +43,6 @@ public class Warehouse {
         if(target != null) {
             target.addAmount(product.getAmount());
         } else {
-            for (Product existing : products) {
-                if (existing.getId().equals(product.getId()) && !existing.isActive()) {
-                    existing.setActive(true);
-                    existing.setAmount(product.getAmount());
-                    existing.setWeightPerUnit(product.getWeightPerUnit());
-                    return;
-                }
-            }
             products.add(product);
         }
     }
@@ -98,12 +65,12 @@ public class Warehouse {
     public void removeAllProduct(String id) {
         Product target = findProduct(id);
         if(target != null) {
-            target.setActive(false);
+            products.remove(target);
         }
     }
 
     public void showProducts() {
-        if(isEmpty()) {
+        if(products.isEmpty()) {
             System.out.print("\tEl almacén se encuentra vacío\n");
             return;
         }
@@ -113,7 +80,7 @@ public class Warehouse {
         );
 
         for(Product i : products) {
-            if (i.isActive()) System.out.println(i);
+            System.out.println(i);
         }
     }
 
@@ -134,12 +101,12 @@ public class Warehouse {
 
         String cleanName = name.trim();
         for (Product i : products) {
-            if (i.isActive() && i.getName() != null && i.getName().trim().equalsIgnoreCase(cleanName)) {
+            if (i.getName() != null && i.getName().trim().equalsIgnoreCase(cleanName)) {
                 coincidences.add(i);
             }
         }
         return coincidences;
     }
 
-    public boolean isEmpty() { return products.stream().noneMatch(Product::isActive); }
+    public boolean isEmpty() { return products.isEmpty(); }
 }

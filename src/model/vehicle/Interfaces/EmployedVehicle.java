@@ -1,5 +1,5 @@
 package model.vehicle.Interfaces;
 
 public interface EmployedVehicle{
-    public int obtainMonthlyCleaningCost();
+    public int obtainMonthyCleaningCost();
 } 

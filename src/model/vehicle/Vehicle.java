@@ -3,14 +3,12 @@ public abstract class Vehicle{
     private String ID;
     private String modelo;
     private boolean availableInStorage;
-    private boolean active;
     private int yearlyCostOfMaintenance;
 
     public Vehicle(String modelo) {
         this.ID = generateID();
         this.modelo = modelo;
         this.availableInStorage = true;
-        this.active = true;
         calculateCostOfMaintenance();
     }
 
@@ -42,9 +40,6 @@ public abstract class Vehicle{
 
     public boolean isAvailableInStorage() { return availableInStorage; }
     public void setAvailableInStorage(boolean availableInStorage) { this.availableInStorage = availableInStorage; }
-
-    public boolean isActive() { return active; }
-    public void setActive(boolean active) { this.active = active; }
 
     public int getYearlyCostOfMaintenance() { return yearlyCostOfMaintenance; }
     public void setYearlyCostOfMaintenance(int yearlyCostOfMaintenance) { this.yearlyCostOfMaintenance = yearlyCostOfMaintenance; }

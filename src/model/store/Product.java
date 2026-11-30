@@ -6,7 +6,6 @@ public class Product {
     private String description;
     private int amount;
     private double weightPerUnit;
-    private boolean active;
 
     private static final long MODULE = 1000000007L;
 
@@ -15,7 +14,6 @@ public class Product {
         this.description = description;
         this.amount = amount;
         this.weightPerUnit = weightPerUnit;
-        this.active = true;
         this.id = generateID();
     }
 
@@ -51,9 +49,6 @@ public class Product {
 
     public double getWeightPerUnit() { return weightPerUnit; }
     public void setWeightPerUnit(double weightPerUnit) { this.weightPerUnit = weightPerUnit; }
-
-    public boolean isActive() { return active; }
-    public void setActive(boolean active) { this.active = active; }
 
     public double getTotalWeight() {
         return (this.amount * this.weightPerUnit);

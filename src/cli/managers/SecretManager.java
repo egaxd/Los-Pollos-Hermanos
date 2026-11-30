@@ -18,22 +18,18 @@ public class SecretManager {
 
     public static void showSecretLogs(List <Log> secretLogs){
         header("SHOW SALES LOG");
-        if(secretLogs.stream().noneMatch(Log::isActive)){
+        if(secretLogs.isEmpty()){
             System.out.print("\tAún no se encuentra ningún regístro\n");
             return ;
         }
         for(Log aux : secretLogs){
-            if (aux.isActive()) aux.show();
+            aux.show();
         }
     }
     public static void writeNewSecretLog(List <Log> secretLogs){
         header("ADD SALES LOG");
         System.out.print("\tIntroduce la fecha de la venta en formato AAAA-MM-DD\n");
         String day = scan.readDate();
-        if (buscarPorFecha(secretLogs, day) != null) {
-            System.out.print("\tYa existe un registro activo para esa fecha.\n");
-            return;
-        }
         System.out.print("\tIntroduce las ganancias (o perdidas) de esa fecha\n");
         float earnings = scan.readFloat();
         secretLogs.add(new Log(day, earnings));
@@ -41,7 +37,7 @@ public class SecretManager {
     }
     public static void editSecretLog(List <Log> secretLogs){
         header("EDIT SALES LOG");
-        if(secretLogs.stream().noneMatch(Log::isActive)){
+        if(secretLogs.isEmpty()){
             System.out.print("\tAún no se encuentra ningún regístro\n");
             return ;
         }System.out.print("\tIntroduce la fecha del registro que deseas editar (AAAA-MM-DD): \n");
@@ -71,14 +67,8 @@ public class SecretManager {
             switch (op) {
                 case 1 -> {
                     System.out.print("\tIntroduce la nueva fecha (AAAA-MM-DD): ");
-                    String newDay = scan.readDate();
-                    Log existing = buscarPorFecha(secretLogs, newDay);
-                    if (existing != null && existing != registro) {
-                        System.out.print("\tYa existe un registro activo para esa fecha.\n");
-                    } else {
-                        registro.setDay(newDay);
-                        secretLogs.sort(Comparator.comparing(Log::getDay));
-                    }
+                    registro.setDay(scan.readDate());
+                    secretLogs.sort(Comparator.comparing(Log::getDay));
                 }
                 case 2 -> {
                     System.out.print("\tIntroduce las nuevas ganancias (o pérdidas): ");
@@ -91,7 +81,7 @@ public class SecretManager {
 
     public static void deleteSecretLog(List<Log> secretLogs) {
         header("DELETE SALES LOG");
-        if (secretLogs.stream().noneMatch(Log::isActive)) {
+        if (secretLogs.isEmpty()) {
             System.out.print("\tAún no se encuentra ningún registro\n");
             return;
         }
@@ -105,13 +95,27 @@ public class SecretManager {
             return;
         }
 
-        aux.setActive(false);
-        System.out.print("\tRegistro desactivado con éxito.\n");
+        secretLogs.remove(aux);
+        System.out.print("\tRegistro eliminado con éxito.\n");
     }
 
     private static Log buscarPorFecha(List<Log> lista, String fechaBuscada) {
-        for (Log log : lista)
-            if (log.isActive() && log.getDay().equals(fechaBuscada)) return log;
+        int inicio = 0;
+        int fin = lista.size() - 1;
+
+        while (inicio <= fin) {
+            int medio = inicio + (fin - inicio) / 2;
+            Log actual = lista.get(medio);
+            int comparacion = actual.getDay().compareTo(fechaBuscada);
+
+            if (comparacion == 0) {
+                return actual;
+            } else if (comparacion < 0) {
+                inicio = medio + 1;
+            } else {
+                fin = medio - 1;
+            }
+        }
         return null;
     }
 

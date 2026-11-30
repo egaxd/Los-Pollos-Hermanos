@@ -1,6 +1,6 @@
-address_id,street,number,suburb,zip_code,city,phone_number,active
-1,Central Avenue SW,1201,South Valley,87105,Albuquerque NM,5055550101,true
-2,Cerrillos Road,425,San Mateo,87505,Santa Fe NM,5055550102,true
-3,Main Street,1800,Mesilla,88005,Las Cruces NM,5755550103,true
-4,North Main Street,230,Spring River,88201,Roswell NM,5755550104,true
-5,East Main Street,710,Downtown,87401,Farmington NM,5055550105,true
+address_id,street,number,suburb,zip_code,city,phone_number
+1,Central Avenue SW,1201,South Valley,87105,Albuquerque NM,5055550101
+2,Cerrillos Road,425,San Mateo,87505,Santa Fe NM,5055550102
+3,Main Street,1800,Mesilla,88005,Las Cruces NM,5755550103
+4,North Main Street,230,Spring River,88201,Roswell NM,5755550104
+5,East Main Street,710,Downtown,87401,Farmington NM,5055550105

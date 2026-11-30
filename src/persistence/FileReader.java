@@ -61,6 +61,10 @@ public class FileReader {
             boolean active = Boolean.parseBoolean(fields[4].trim());
 
             Address address = addresses.get(addressId);
+            if (address == null) {
+                System.err.printf("No se cargó branches.csv, fila %d: no existe la dirección %d.%n", i + 1, addressId);
+                continue;
+            }
             Branch branch = new Branch(address, employeeCount, surface, previousMonthIncome);
             branch.setActive(active);
             branches.add(branch);
@@ -118,6 +122,15 @@ public class FileReader {
 
             Warehouse warehouse = warehouseById.get(warehouseId);
             Product productData = productsById.get(productId);
+            if (warehouse == null || productData == null) {
+                if (warehouse == null) {
+                    System.err.printf("Se omitió inventory.csv, fila %d: no existe el almacén %s.%n", i + 1, warehouseId);
+                }
+                if (productData == null) {
+                    System.err.printf("Se omitió inventory.csv, fila %d: no existe el producto %s.%n", i + 1, productId);
+                }
+                continue;
+            }
             Product product = new Product(productData.getName(), productData.getDescription(), quantity, productData.getWeightPerUnit());
             if (fields.length > 3) product.setActive(Boolean.parseBoolean(fields[3].trim()));
             warehouse.addProduct(product);
@@ -166,9 +179,19 @@ public class FileReader {
 
     public static Especia readEspecias() throws IOException {
         List<String> lines = Files.readAllLines(DATA_DIRECTORY.resolve("especias.csv"), StandardCharsets.UTF_8);
+        if (lines.size() < 2 || lines.get(1).isBlank()) {
+            System.err.println("especias.csv no contiene una cantidad; se inicializa el inventario en 0 kg.");
+            return new Especia(0);
+        }
         String[] fields = lines.get(1).split(",", -1);
 
-        double amount = Double.parseDouble(fields[0].trim());
+        double amount;
+        try {
+            amount = Double.parseDouble(fields[0].trim());
+        } catch (NumberFormatException exception) {
+            System.err.println("La cantidad de especias en especias.csv no es válida; se inicializa en 0 kg.");
+            return new Especia(0);
+        }
         Especia especias = new Especia(amount);
         if (fields.length > 1) especias.setActive(Boolean.parseBoolean(fields[1].trim()));
         return especias;

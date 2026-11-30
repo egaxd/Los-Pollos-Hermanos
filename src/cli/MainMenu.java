@@ -35,9 +35,11 @@ public class MainMenu {
                         break;
                     }
                 } catch (NumberFormatException exception) {
-                    System.out.print("\tPor favor, seleccione una opción válida: ");
-                    option = scan.readString();
+                    intOption = -1;
                 }
+
+                System.out.print("\tPor favor, seleccione una opción válida: ");
+                option = scan.readString();
             }
 
             switch (option) {

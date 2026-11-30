@@ -128,7 +128,7 @@ public class StoresManager {
                                         if(producto != null) {
                                             int amount;
                                             System.out.print(producto);
-                                            System.out.print("\tIngrese la cantidad de producto a agregar: ");
+                                            System.out.print("\n\tIngrese la cantidad de producto a agregar: ");
                                             amount = scan.readInt(true);
                                             almacen.addProduct(productoID, amount);
                                             System.out.print("\tProducto agregado\n");
@@ -146,7 +146,8 @@ public class StoresManager {
 
                                         System.out.print("\tIngrese el nombre del producto: ");
                                         name = scan.readString();
-                                        System.out.print("\tIngrese la descripción del producto: ");
+                                        System.out.println("\tIngrese la descripción del producto: ");
+                                        System.out.print("\t");
                                         description = scan.readString();
                                         System.out.print("\tEscriba la cantidad de producto: ");
                                         amount = scan.readInt(true);
@@ -246,9 +247,10 @@ public class StoresManager {
                                 producto = almacen.findProduct(productoID);
                                 if(producto != null) {
                                     do{
+                                        System.out.println();
                                         System.out.print(producto);
                                         int modOp;
-                                        System.out.print("\n\t1. Modificar cantidad\n");
+                                        System.out.print("\n\n\t1. Modificar cantidad\n");
                                         System.out.print("\t2. Modificar peso por unidad\n");
                                         System.out.print("\tSeleccione una opción: ");
                                         modOp = scan.readInt();
@@ -349,6 +351,7 @@ public class StoresManager {
 
             if(almacenes.stream().anyMatch(Warehouse::isActive)){
                 System.out.print("\t¿Desea eliminar otro almacen?(Y/N)\n");
+                System.out.print("\t");
                 again = scan.confirmationReader();
             } 
         }while(again && almacenes.stream().anyMatch(Warehouse::isActive));
@@ -365,6 +368,7 @@ public class StoresManager {
         int count = 0;
         System.out.print("\tIngrese el nombre del elemento a buscar: ");
         name = scan.readString();
+        System.out.println();
 
         for (Warehouse warehouse : almacenes) {
             if (!warehouse.isActive()) continue;

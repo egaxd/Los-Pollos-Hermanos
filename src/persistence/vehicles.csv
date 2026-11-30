@@ -1,6 +1,4 @@
-type,id,model,available,maintenance_cost,seats,standing_passengers,vehicle_cost,max_speed,max_load,can_cross_mexico
-SPRINTER,SPR-000001,Volkswagen Crafter,true,2650,18,12,32000,,,
-SUV,SUV-000001,Jeep Cherokee,true,1400,5,,28000,210,,
-TRUCK,TRK-000001,Freightliner M2,false,1200,,,,,12000,true
-SPRINTER,SPR-000002,Ford Transit,true,2350,15,8,28000,,,
-SUV,SUV-000002,Chevrolet Suburban,true,1800,7,,42000,190,,
+type,id,model,available,maintenance_cost,seats,standing_passengers,vehicle_cost,max_speed,max_load,can_cross_mexico,active
+SPRINTER,SPR-000001,Volkswagen Crafter,true,2650,18,12,32000,,,,true
+SPRINTER,SPR-000002,Ford Transit,true,2350,15,8,28000,,,,true
+TRUCK,TRK-000001,Freightliner M2,false,1200,,,,,12000,true,true

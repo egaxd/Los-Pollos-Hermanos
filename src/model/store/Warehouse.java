@@ -14,10 +14,30 @@ public class Warehouse {
     private final ArrayList<Product> products = new ArrayList<>();
 
     public Warehouse(Address address) {
-        numOfWareHouses ++;
+        this(address, null);
+    }
+
+    public Warehouse(Address address, String restoredId) {
         this.address = address;
         this.active = true;
-        this.id = generarID();
+        if (restoredId == null || restoredId.isBlank()) {
+            numOfWareHouses++;
+            this.id = generarID();
+        } else {
+            this.id = restoredId;
+            int restoredNumber = warehouseNumber(restoredId);
+            numOfWareHouses = Math.max(numOfWareHouses, restoredNumber);
+        }
+    }
+
+    private static int warehouseNumber(String id) {
+        int separator = id.lastIndexOf('-');
+        if (separator < 0 || separator == id.length() - 1) return 0;
+        try {
+            return Integer.parseInt(id.substring(separator + 1));
+        } catch (NumberFormatException exception) {
+            return 0;
+        }
     }
 
     private String generarID() {

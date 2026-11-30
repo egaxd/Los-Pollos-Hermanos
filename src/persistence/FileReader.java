@@ -3,10 +3,13 @@ package persistence;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import model.branch.Branch;
 import model.location.Address;
@@ -87,7 +90,7 @@ public class FileReader {
             String phoneNumber = fields[6].trim();
 
             Address address = new Address(street, number, suburb, zipCode, city, phoneNumber);
-            Warehouse warehouse = new Warehouse(address);
+            Warehouse warehouse = new Warehouse(address, id);
             if (fields.length > 7) warehouse.setActive(Boolean.parseBoolean(fields[7].trim()));
             if (fields.length > 8) address.setActive(Boolean.parseBoolean(fields[8].trim()));
             warehouses.add(warehouse);
@@ -170,12 +173,27 @@ public class FileReader {
             }
 
             vehicle.setID(id);
+            int generatedNumber = numericIdSuffix(id);
+            if (vehicle instanceof Sprinter) Sprinter.restoreVehiclesCreated(generatedNumber);
+            else if (vehicle instanceof SUV) SUV.restoreVehiclesCreated(generatedNumber);
+            else if (vehicle instanceof Truck) Truck.restoreVehiclesCreated(generatedNumber);
             if (fields.length > 11) vehicle.setActive(Boolean.parseBoolean(fields[11].trim()));
             vehicle.setAvailableInStorage(available);
             vehicle.setYearlyCostOfMaintenance(maintenanceCost);
             vehicles.add(vehicle);
         }
+        vehicles.sort(Comparator.comparing(Vehicle::getID));
         return vehicles;
+    }
+
+    private static int numericIdSuffix(String id) {
+        int separator = id.lastIndexOf('-');
+        if (separator < 0 || separator == id.length() - 1) return 0;
+        try {
+            return Integer.parseInt(id.substring(separator + 1));
+        } catch (NumberFormatException exception) {
+            return 0;
+        }
     }
 
     public static Especia readEspecias() throws IOException {
@@ -201,6 +219,7 @@ public class FileReader {
     public static List<Log> readSales() throws IOException {
         List<List<String>> lines = Csv.read(DATA_DIRECTORY.resolve("sales.csv"));
         List<Log> sales = new ArrayList<>();
+        Set<String> activeDates = new HashSet<>();
 
         for (int i = 1; i < lines.size(); i++) {
             String[] fields = lines.get(i).toArray(String[]::new);
@@ -210,8 +229,13 @@ public class FileReader {
 
             Log sale = new Log(date, earnings);
             if (fields.length > 2) sale.setActive(Boolean.parseBoolean(fields[2].trim()));
+            if (sale.isActive() && !activeDates.add(date)) {
+                sale.setActive(false);
+                System.err.printf("La venta de sales.csv, fila %d, repite una fecha activa; se conserva inactiva.%n", i + 1);
+            }
             sales.add(sale);
         }
+        sales.sort(Comparator.comparing(Log::getDay));
         return sales;
     }
 }

@@ -52,4 +52,8 @@ public class Truck extends Vehicle implements TransportVehicle {
     public void setCanCrossToMexico(boolean canCrossToMexico) { this.canCrossToMexico = canCrossToMexico; }
 
     public static int getVehiclesCreated() { return vehiclesCreated; }
+
+    public static void restoreVehiclesCreated(int count) {
+        vehiclesCreated = Math.max(vehiclesCreated, count);
+    }
 }

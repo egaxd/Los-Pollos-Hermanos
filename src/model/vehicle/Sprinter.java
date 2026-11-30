@@ -51,4 +51,8 @@ public class Sprinter extends Vehicle implements EmployedVehicle{
     public void setCostOfTheVehicle(int costOfTheVehicle) { this.costOfTheVehicle = costOfTheVehicle; }
 
     public int getVehiclesCreated() { return vehiclesCreated; }
+
+    public static void restoreVehiclesCreated(int count) {
+        vehiclesCreated = Math.max(vehiclesCreated, count);
+    }
 }

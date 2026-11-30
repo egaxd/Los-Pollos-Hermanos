@@ -56,4 +56,8 @@ public class SUV extends Vehicle implements PersonalVehicle{
     public void setMaxSpeed(int maxSpeed) { this.maxSpeed = maxSpeed; }
 
     public static int getVehiclesCreated() { return vehiclesCreated; }
+
+    public static void restoreVehiclesCreated(int count) {
+        vehiclesCreated = Math.max(vehiclesCreated, count);
+    }
 }

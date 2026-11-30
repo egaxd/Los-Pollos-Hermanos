@@ -30,6 +30,10 @@ public class SecretManager {
         header("ADD SALES LOG");
         System.out.print("\tIntroduce la fecha de la venta en formato AAAA-MM-DD\n");
         String day = scan.readDate();
+        if (buscarPorFecha(secretLogs, day) != null) {
+            System.out.print("\tYa existe un registro activo para esa fecha.\n");
+            return;
+        }
         System.out.print("\tIntroduce las ganancias (o perdidas) de esa fecha\n");
         float earnings = scan.readFloat();
         secretLogs.add(new Log(day, earnings));
@@ -67,8 +71,14 @@ public class SecretManager {
             switch (op) {
                 case 1 -> {
                     System.out.print("\tIntroduce la nueva fecha (AAAA-MM-DD): ");
-                    registro.setDay(scan.readDate());
-                    secretLogs.sort(Comparator.comparing(Log::getDay));
+                    String newDay = scan.readDate();
+                    Log existing = buscarPorFecha(secretLogs, newDay);
+                    if (existing != null && existing != registro) {
+                        System.out.print("\tYa existe un registro activo para esa fecha.\n");
+                    } else {
+                        registro.setDay(newDay);
+                        secretLogs.sort(Comparator.comparing(Log::getDay));
+                    }
                 }
                 case 2 -> {
                     System.out.print("\tIntroduce las nuevas ganancias (o pérdidas): ");

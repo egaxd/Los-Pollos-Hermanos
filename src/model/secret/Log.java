@@ -3,10 +3,12 @@ package model.secret;
 public class Log {
     private String day;
     private float earnings;
+    private boolean active;
 
     public Log(String day , float earnings) {
         this.day = day;
         this.earnings = earnings;
+        this.active = true;
     }
 
     public void show() {
@@ -23,4 +25,7 @@ public class Log {
 
     public float getEarnings() { return earnings; }
     public void setEarnings(float earnings) { this.earnings = earnings; }
+
+    public boolean isActive() { return active; }
+    public void setActive(boolean active) { this.active = active; }
 }

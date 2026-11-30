@@ -40,6 +40,7 @@ public class FileReader {
             String phoneNumber = fields[6].trim();
 
             Address address = new Address(street, number, suburb, zipCode, city, phoneNumber);
+            if (fields.length > 7) address.setActive(Boolean.parseBoolean(fields[7].trim()));
             addresses.put(id, address);
         }
         return addresses;
@@ -85,6 +86,8 @@ public class FileReader {
 
             Address address = new Address(street, number, suburb, zipCode, city, phoneNumber);
             Warehouse warehouse = new Warehouse(address);
+            if (fields.length > 7) warehouse.setActive(Boolean.parseBoolean(fields[7].trim()));
+            if (fields.length > 8) address.setActive(Boolean.parseBoolean(fields[8].trim()));
             warehouses.add(warehouse);
             warehouseById.put(id, warehouse);
         }
@@ -116,6 +119,7 @@ public class FileReader {
             Warehouse warehouse = warehouseById.get(warehouseId);
             Product productData = productsById.get(productId);
             Product product = new Product(productData.getName(), productData.getDescription(), quantity, productData.getWeightPerUnit());
+            if (fields.length > 3) product.setActive(Boolean.parseBoolean(fields[3].trim()));
             warehouse.addProduct(product);
         }
         return warehouses;
@@ -152,6 +156,7 @@ public class FileReader {
             }
 
             vehicle.setID(id);
+            if (fields.length > 11) vehicle.setActive(Boolean.parseBoolean(fields[11].trim()));
             vehicle.setAvailableInStorage(available);
             vehicle.setYearlyCostOfMaintenance(maintenanceCost);
             vehicles.add(vehicle);
@@ -164,7 +169,9 @@ public class FileReader {
         String[] fields = lines.get(1).split(",", -1);
 
         double amount = Double.parseDouble(fields[0].trim());
-        return new Especia(amount);
+        Especia especias = new Especia(amount);
+        if (fields.length > 1) especias.setActive(Boolean.parseBoolean(fields[1].trim()));
+        return especias;
     }
 
     public static List<Log> readSales() throws IOException {
@@ -177,7 +184,9 @@ public class FileReader {
             String date = fields[0].trim();
             float earnings = Float.parseFloat(fields[1].trim());
 
-            sales.add(new Log(date, earnings));
+            Log sale = new Log(date, earnings);
+            if (fields.length > 2) sale.setActive(Boolean.parseBoolean(fields[2].trim()));
+            sales.add(sale);
         }
         return sales;
     }

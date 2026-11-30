@@ -10,11 +10,13 @@ public class Warehouse {
     private static int numOfWareHouses = 0;
     private final String id;
     private Address address;
+    private boolean active;
     private final ArrayList<Product> products = new ArrayList<>();
 
     public Warehouse(Address address) {
         numOfWareHouses ++;
         this.address = address;
+        this.active = true;
         this.id = generarID();
     }
 
@@ -28,11 +30,14 @@ public class Warehouse {
     public Address getAddress() { return address; }
     public void setAddress(Address address) { this.address = address; }
 
+    public boolean isActive() { return active; }
+    public void setActive(boolean active) { this.active = active; }
+
     public List<Product> getProducts() { return products; }
 
     public Product findProduct(String id) {
         for(Product i : this.products) {
-            if(id.equalsIgnoreCase(i.getId().trim()))
+            if(i.isActive() && id != null && id.trim().equalsIgnoreCase(i.getId().trim()))
                 return i;
         }
         return null;
@@ -43,6 +48,14 @@ public class Warehouse {
         if(target != null) {
             target.addAmount(product.getAmount());
         } else {
+            for (Product existing : products) {
+                if (existing.getId().equals(product.getId()) && !existing.isActive()) {
+                    existing.setActive(true);
+                    existing.setAmount(product.getAmount());
+                    existing.setWeightPerUnit(product.getWeightPerUnit());
+                    return;
+                }
+            }
             products.add(product);
         }
     }
@@ -65,12 +78,12 @@ public class Warehouse {
     public void removeAllProduct(String id) {
         Product target = findProduct(id);
         if(target != null) {
-            products.remove(target);
+            target.setActive(false);
         }
     }
 
     public void showProducts() {
-        if(products.isEmpty()) {
+        if(isEmpty()) {
             System.out.print("\tEl almacén se encuentra vacío\n");
             return;
         }
@@ -80,7 +93,7 @@ public class Warehouse {
         );
 
         for(Product i : products) {
-            System.out.println(i);
+            if (i.isActive()) System.out.println(i);
         }
     }
 
@@ -101,12 +114,12 @@ public class Warehouse {
 
         String cleanName = name.trim();
         for (Product i : products) {
-            if (i.getName() != null && i.getName().trim().equalsIgnoreCase(cleanName)) {
+            if (i.isActive() && i.getName() != null && i.getName().trim().equalsIgnoreCase(cleanName)) {
                 coincidences.add(i);
             }
         }
         return coincidences;
     }
 
-    public boolean isEmpty() { return products.isEmpty(); }
+    public boolean isEmpty() { return products.stream().noneMatch(Product::isActive); }
 }

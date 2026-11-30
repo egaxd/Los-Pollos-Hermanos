@@ -25,7 +25,7 @@ public class FileWriter {
 
     public static void writeAdresses(List<Branch> branches) throws IOException {
         List<String> lines = new ArrayList<>();
-        lines.add("address_id,street,number,suburb,zip_code,city,phone_number");
+        lines.add("address_id,street,number,suburb,zip_code,city,phone_number,active");
 
         for (int i = 0; i < branches.size(); i++) {
             Address address = branches.get(i).getAddress();
@@ -35,7 +35,8 @@ public class FileWriter {
                 + address.getSuburb() + ","
                 + address.getZipCode() + ","
                 + address.getCity() + ","
-                + address.getPhoneNumber());
+                + address.getPhoneNumber() + ","
+                + address.isActive());
         }
 
         Files.write(DATA_DIRECTORY.resolve("addresses.csv"), lines, StandardCharsets.UTF_8);
@@ -59,7 +60,7 @@ public class FileWriter {
 
     public static void writeWarehouses(List<Warehouse> warehouses) throws IOException {
         List<String> lines = new ArrayList<>();
-        lines.add("warehouse_id,street,number,suburb,zip_code,city,phone_number");
+        lines.add("warehouse_id,street,number,suburb,zip_code,city,phone_number,active,address_active");
 
         for (Warehouse warehouse : warehouses) {
             Address address = warehouse.getAddress();
@@ -69,7 +70,9 @@ public class FileWriter {
                 + address.getSuburb() + ","
                 + address.getZipCode() + ","
                 + address.getCity() + ","
-                + address.getPhoneNumber());
+                + address.getPhoneNumber() + ","
+                + warehouse.isActive() + ","
+                + address.isActive());
         }
 
         Files.write(DATA_DIRECTORY.resolve("warehouses.csv"), lines, StandardCharsets.UTF_8);
@@ -97,10 +100,10 @@ public class FileWriter {
 
     public static void writeInventory(List<Warehouse> warehouses) throws IOException {
         List<String> lines = new ArrayList<>();
-        lines.add("warehouse_id,product_id,quantity");
+        lines.add("warehouse_id,product_id,quantity,active");
         for (Warehouse warehouse : warehouses) {
             for (Product product : warehouse.getProducts()) {
-                lines.add(warehouse.getId() + "," + product.getId() + "," + product.getAmount());
+                lines.add(warehouse.getId() + "," + product.getId() + "," + product.getAmount() + "," + product.isActive());
             }
         }
 
@@ -109,7 +112,7 @@ public class FileWriter {
 
     public static void writeVehicles(List<Vehicle> vehicles) throws IOException {
         List<String> lines = new ArrayList<>();
-        lines.add("type,id,model,available,maintenance_cost,seats,standing_passengers,vehicle_cost,max_speed,max_load,can_cross_mexico");
+        lines.add("type,id,model,available,maintenance_cost,seats,standing_passengers,vehicle_cost,max_speed,max_load,can_cross_mexico,active");
 
         for (Vehicle vehicle : vehicles) {
             String type;
@@ -147,7 +150,8 @@ public class FileWriter {
                 + vehicleCost + ","
                 + maxSpeed + ","
                 + maxLoad + ","
-                + canCross);
+                + canCross + ","
+                + vehicle.isActive());
         }
 
         Files.write(DATA_DIRECTORY.resolve("vehicles.csv"), lines, StandardCharsets.UTF_8);
@@ -155,16 +159,16 @@ public class FileWriter {
 
     public static void writeEspecias(Especia especias) throws IOException {
         List<String> lines = new ArrayList<>();
-        lines.add("amount_kg");
-        lines.add(String.valueOf(especias.getAmount()));
+        lines.add("amount_kg,active");
+        lines.add(especias.getAmount() + "," + especias.isActive());
         Files.write(DATA_DIRECTORY.resolve("especias.csv"), lines, StandardCharsets.UTF_8);
     }
 
     public static void writeSales(List<Log> sales) throws IOException {
         List<String> lines = new ArrayList<>();
-        lines.add("date,earnings");
+        lines.add("date,earnings,active");
         for (Log sale : sales) {
-            lines.add(sale.getDay() + "," + sale.getEarnings());
+            lines.add(sale.getDay() + "," + sale.getEarnings() + "," + sale.isActive());
         }
         Files.write(DATA_DIRECTORY.resolve("sales.csv"), lines, StandardCharsets.UTF_8);
     }

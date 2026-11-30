@@ -7,6 +7,7 @@ public class Address {
     private String zipCode;
     private String city;
     private String phoneNumber;
+    private boolean active;
 
     public Address(String street, int number, String suburb, String zipCode, String city, String phoneNumber) {
         this.street = street;
@@ -15,6 +16,7 @@ public class Address {
         this.zipCode = zipCode;
         this.city = city;
         this.phoneNumber = phoneNumber;
+        this.active = true;
     }
 
     public String getStreet() {return street;}
@@ -34,6 +36,9 @@ public class Address {
 
     public String getPhoneNumber() {return phoneNumber;}
     public void setPhoneNumber(String phoneNumber) {this.phoneNumber = phoneNumber;}
+
+    public boolean isActive() { return active; }
+    public void setActive(boolean active) { this.active = active; }
 
     public void showAddress() {
         System.out.printf("\tDirección: %s %d, %s, ZipCode: %s, %s\n", street, number, suburb, zipCode, city);

@@ -18,12 +18,13 @@ public class StoresManager {
 
     public static void showWarehouses(List <Warehouse> almacenes) {
         header("SHOW WAREHOUSES");
-        if(almacenes.isEmpty()){
+        if(almacenes.stream().noneMatch(Warehouse::isActive)){
             System.out.print("\tNo hay ningún almacén registrado actualmente\n");
             return;
         }
         
         for(Warehouse warehouse : almacenes) {
+            if (!warehouse.isActive()) continue;
             warehouse.showWarehouse();
             System.out.print("\t-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-\n\n\n");
         }
@@ -34,7 +35,7 @@ public class StoresManager {
             return null;
         }
         for(Warehouse warehouse: warehouses) {
-            if(warehouse.getId().equalsIgnoreCase(id.trim()))
+            if(warehouse.isActive() && warehouse.getId().equalsIgnoreCase(id.trim()))
                 return warehouse;
         }
         return null;
@@ -42,7 +43,7 @@ public class StoresManager {
 
     public static void selectionOfWarehouse(List <Warehouse> almacenes) {
         header("SELECT WAREHOUSE");
-        if(almacenes.isEmpty()){
+        if(almacenes.stream().noneMatch(Warehouse::isActive)){
             System.out.print("\tError: Cree un almacén para poder seleccionarlo\n");
             return;
         }
@@ -325,7 +326,7 @@ public class StoresManager {
 
     public static void deleteWarehouse(List<Warehouse> almacenes) {
         header("DELETE WAREHOUSE");
-        if(almacenes.isEmpty()) {
+        if(almacenes.stream().noneMatch(Warehouse::isActive)) {
             System.out.print("\tNo hay ningún almacén registrado actualmente\n");
             return;
         } 
@@ -340,22 +341,22 @@ public class StoresManager {
             warehouse = findWarehouse(almacenes, id);
 
             if(warehouse != null) {
-                almacenes.remove(warehouse);
-                System.out.print("\tEl almacén ha sido eliminado exitosamente\n");
+                warehouse.setActive(false);
+                System.out.print("\tEl almacén ha sido desactivado exitosamente\n");
             } else {
                 System.out.print("\tNo hay ningún almacén registrado con ese ID\n");
             }
 
-            if(!almacenes.isEmpty()){
+            if(almacenes.stream().anyMatch(Warehouse::isActive)){
                 System.out.print("\t¿Desea eliminar otro almacen?(Y/N)\n");
                 again = scan.confirmationReader();
             } 
-        }while(again && !almacenes.isEmpty());
+        }while(again && almacenes.stream().anyMatch(Warehouse::isActive));
     }
 
     public static void searchProduct(List<Warehouse> almacenes) {
         header("SEARCH PRODUCT");
-        if(almacenes.isEmpty()) {
+        if(almacenes.stream().noneMatch(Warehouse::isActive)) {
             System.out.print("\tError, no hay ningún almacén registrado actualmente\n");
             return;
         } 
@@ -366,6 +367,7 @@ public class StoresManager {
         name = scan.readString();
 
         for (Warehouse warehouse : almacenes) {
+            if (!warehouse.isActive()) continue;
             List<Product> coincidences = warehouse.findByName(name);
             if (!coincidences.isEmpty()) {
                 System.out.print("\t" + warehouse.getId()+"\n");

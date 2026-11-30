@@ -145,7 +145,7 @@ public class Reader {
 
         do {
             try {
-                fecha = scan.nextLine();
+                fecha = scan.nextLine().strip();
                 LocalDate.parse(fecha);
                 fechaV = true;
             } catch(DateTimeParseException e) {

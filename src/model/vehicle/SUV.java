@@ -9,10 +9,18 @@ public class SUV extends Vehicle implements PersonalVehicle{
     private static int vehiclesCreated;
 
     public SUV (String modelo, int amountOfSeats, int maxSpeed, int costOfTheVehicle){
+        super(validateModelAndSeats(modelo, amountOfSeats));
         this.amountOfSeats = amountOfSeats;
         this.maxSpeed=maxSpeed;
         this.costOfTheVehicle = costOfTheVehicle;
-        super(modelo);
+        calculateCostOfMaintenance();
+    }
+
+    private static String validateModelAndSeats(String model, int seats) {
+        if (seats < 1 || seats > 4) {
+            throw new IllegalArgumentException("Un SUV debe tener entre 1 y 4 asientos.");
+        }
+        return model;
     }
 
     @Override 
@@ -47,7 +55,11 @@ public class SUV extends Vehicle implements PersonalVehicle{
     }
 
     public int getAmountOfSeats() { return amountOfSeats; }
-    public void setAmountOfSeats(int amountOfSeats) { this.amountOfSeats = amountOfSeats; }
+    public void setAmountOfSeats(int amountOfSeats) {
+        validateModelAndSeats(getModelo(), amountOfSeats);
+        this.amountOfSeats = amountOfSeats;
+        calculateCostOfMaintenance();
+    }
 
     public int getCostOfTheVehicle() { return costOfTheVehicle; }
     public void setCostOfTheVehicle(int costOfTheVehicle) { this.costOfTheVehicle = costOfTheVehicle; }

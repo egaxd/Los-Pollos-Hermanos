@@ -163,6 +163,10 @@ public class FileReader {
                 vehicle = new Sprinter(model, standingPassengers, vehicleCost, seats);
             } else if (type.equals("SUV")) {
                 int seats = Integer.parseInt(fields[5].trim());
+                if (seats < 1 || seats > 4) {
+                    System.err.printf("Se omitió vehicles.csv, fila %d: un SUV debe tener entre 1 y 4 asientos.%n", i + 1);
+                    continue;
+                }
                 int vehicleCost = Integer.parseInt(fields[7].trim());
                 int maxSpeed = Integer.parseInt(fields[8].trim());
                 vehicle = new SUV(model, seats, maxSpeed, vehicleCost);

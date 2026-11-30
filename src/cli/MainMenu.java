@@ -24,7 +24,7 @@ public class MainMenu {
         do {
             Print.welcome();
             Print.mainMenu();
-            String option = scan.readString();
+            String option = scan.readString().strip();
             int intOption = -1;
 
             while (!option.equals("FR1NG")) {
@@ -39,7 +39,7 @@ public class MainMenu {
                 }
 
                 System.out.print("\tPor favor, seleccione una opción válida: ");
-                option = scan.readString();
+                option = scan.readString().strip();
             }
 
             switch (option) {

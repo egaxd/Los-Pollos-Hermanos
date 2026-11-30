@@ -1,0 +1,668 @@
+\documentclass[12pt]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% ============================================================
+%   IDIOMA Y CODIFICACIÓN
+% ============================================================
+\usepackage[spanish]{babel}
+\usepackage{amsfonts}
+
+% ============================================================
+%   DISEÑO GENERAL DEL DOCUMENTO
+% ============================================================
+\usepackage{titlesec}
+\usepackage{titling}
+\usepackage{enumitem}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[skip=1em, indent=1.5em]{parskip}
+
+% ============================================================
+%   MANEJO DE IMÁGENES
+% ============================================================
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage[export]{adjustbox}
+
+\graphicspath{{./images/}}
+\captionsetup{skip=5pt, font=small, labelfont=bf}
+
+% ============================================================
+%   TABLAS
+% ============================================================
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+
+% ============================================================
+%   COLOR Y BLOQUES DE CÓDIGO
+% ============================================================
+\usepackage{xcolor}
+\usepackage{listings}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+
+\definecolor{verbrbg}{RGB}{238,238,238}
+\definecolor{verbrfg}{RGB}{199,37,78}
+
+% Uso: \verbr{texto}
+\newcommand{\verbr}[1]{%
+    \begingroup
+    \setlength{\fboxsep}{1.5pt}%
+    \colorbox{verbrbg}{%
+        \texttt{\textcolor{verbrfg}{\detokenize{#1}}}%
+    }%
+    \endgroup
+}
+
+% ============================================================
+%   ENCABEZADOS Y PIES DE PÁGINA
+% ============================================================
+\usepackage{fancyhdr}
+
+% Altura y separación del encabezado
+\setlength{\headheight}{28pt}
+\setlength{\headsep}{18pt}
+
+% ============================================================
+%   MANEJO DE FIGURAS
+% ============================================================
+
+% Uso: \figura{archivo}{descripcion}{etiqueta}
+\newcommand{\figura}[3]{%
+    \begin{figure}[H]
+        \centering
+        \includegraphics[
+            max width=0.9\textwidth,
+            max height=0.45\textheight,
+            keepaspectratio
+        ]{#1}%
+        \caption{#2}
+        \label{#3}
+    \end{figure}
+}
+
+\newcommand{\figurax}[3]{%
+    \begin{figure}[H]
+        \centering
+        \fbox{\includegraphics[
+            max width=0.9\textwidth,
+            max height=0.45\textheight,
+            keepaspectratio
+        ]{#1}}%
+        \caption{#2}
+        \label{#3}
+    \end{figure}
+}
+
+% ============================================================
+%   MANEJO DE TABLAS
+% ============================================================
+
+% Uso: \tabla{columnas}{contenido}{descripcion}{etiqueta}
+\newcommand{\tabla}[4]{
+    \begin{table}[H]
+        \centering
+        \renewcommand{\arraystretch}{1.8}
+        \begin{tabular}{#1}
+            \hline
+            #2 \\
+            \hline
+        \end{tabular}
+        \caption{#3}
+        \label{#4}
+    \end{table}
+}
+
+\newcommand{\tablax}[4]{
+    \begin{table}[H]
+        \centering
+        \renewcommand{\arraystretch}{1.8}
+        \begin{tabularx}{\textwidth}{#1}
+            \hline
+            #2 \\
+            \hline
+        \end{tabularx}
+        \caption{#3}
+        \label{#4}
+    \end{table}
+}
+
+% ============================================================
+%   FORMATO DE TÍTULO GENERAL (PORTADA)
+% ============================================================
+\pretitle{\begin{center}\huge\bfseries}
+\posttitle{\end{center}\vspace{1.0em}}
+\setlength{\droptitle}{-2em}
+
+\preauthor{\begin{center}\Large}
+\postauthor{\end{center}}
+
+\predate{\begin{center}\Large}
+\postdate{\end{center}}
+
+% ============================================================
+%   FORMATO DE SECCIONES Y SUBSECCIONES
+% ============================================================
+
+% \section{}
+\titleformat{\section}
+  {\normalfont\Large\bfseries}  % formato
+  {\thesection.}                % etiqueta
+  {0.5em}                       % separación
+  {}                            % antes del título
+  [\vspace{2pt}]                % después del título
+
+\titlespacing{\section}
+  {0pt}                         % margen izquierdo
+  {5ex}                         % espacio antes
+  {1ex}                         % espacio después
+
+% \subsection{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}
+  {\thesubsection.}
+  {0.5em}
+  {}
+
+% \subsubsection{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries}
+  {\thesubsubsection.}
+  {0.5em}
+  {}
+
+% ============================================================
+%   TABLA DE CONTENIDOS
+% ============================================================
+
+\addto\captionsspanish{%
+    \renewcommand{\contentsname}{\LARGE Tabla de contenido}%
+}
+
+\makeatletter
+
+\renewcommand{\tableofcontents}{%
+    \section*{\contentsname
+        \@mkboth{\MakeUppercase\contentsname}{\MakeUppercase\contentsname}}
+    \vspace{-0.5em}
+    \titlerule
+
+    % Aumentar el tamaño general de las entradas
+    {\normalsize
+        \@starttoc{toc}%
+    }
+}
+
+\makeatother
+
+% ============================================================
+%   INFORMACIÓN GENERAL
+% ============================================================
+
+% Institución
+\newcommand{\facultad}{Facultad de Ingeniería}
+
+% Información académica
+\newcommand{\profesor}{M.I. Edgar Tista García}
+\newcommand{\asignatura}{Programación Orientada a Objetos}
+\newcommand{\grupo}{02}
+
+% Información de la práctica
+\newcommand{\numeroProyecto}{03}
+\newcommand{\nombreProyecto}{Proyecto final}
+
+% Información de los alumnos
+\newcommand{\nombresAlumnos}{Benavides Cantero Sian \\ González Sánchez Ayax R. \\ Soto López Rafael}
+
+% Información de entrega
+\newcommand{\semestre}{2027-1}
+\newcommand{\fechaEntrega}{29 de noviembre de 2026}
+
+% Nombre completo de la actividad
+\newcommand{\actividad}{%
+    Proyecto \numeroProyecto: \nombreProyecto%
+}
+
+\title{\actividad}
+\author{Equipo 01: \\ \nombresAlumnos}
+\date{\fechaEntrega}
+
+% ============================================================
+%   CONFIGURACIÓN DEL ENCABEZADO DEL REPORTE
+% ============================================================
+
+\newcommand{\configurarencabezado}{%
+    \fancyhf{}
+
+    % Encabezado en una sola línea
+    \fancyhead[C]{%
+    \small
+    \makebox[\textwidth][l]{%
+        \asignatura
+        \hfill
+        Grupo \grupo
+        \hfill
+        \actividad
+    }%
+    }
+
+    % Numeración de páginas
+    \fancyfoot[C]{\thepage}
+
+    % Líneas del encabezado y pie
+    \renewcommand{\headrulewidth}{0.4pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% Estilo del contenido del reporte
+\fancypagestyle{reporte}{%
+    \configurarencabezado
+}
+
+% Estilo de las páginas del índice:
+% conserva el número de página, pero no el encabezado.
+\fancypagestyle{plain}{%
+    \fancyhf{}
+    \fancyfoot[C]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% ============================================================
+%   INICIO DEL DOCUMENTO
+% ============================================================
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\tableofcontents
+
+\clearpage
+
+% ------------------------------------------------------------
+% ENCABEZADO Y NÚMERO DE PÁGINA
+% ------------------------------------------------------------
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\fancypagestyle{plain}{%
+    \configurarencabezado
+}
+
+\pagestyle{reporte}
+\thispagestyle{reporte}
+
+% ============================================================
+% SECCIÓN 1: INTRODUCCIÓN
+% ============================================================
+
+\section{Introducción}
+El presente reporte documenta el desarrollo de \textit{Los Pollos Hermanos}, una
+aplicación de consola escrita en Java para administrar almacenes, productos,
+vehículos, sucursales y un módulo reservado para \verbr{ESPECIAS}. El proyecto se
+realizó para la asignatura Programación Orientada a Objetos y aplica modelado,
+encapsulamiento, herencia, polimorfismo, interfaces, colecciones, excepciones,
+archivos y patrones de diseño.
+
+El programa está pensado para que una persona encargada de la administración
+interactúe con el sistema mediante opciones numeradas y mensajes en terminal.
+Cada selección conduce a un menú especializado. Desde ahí se solicitan los
+datos necesarios, se validan las entradas y se actualizan los objetos que
+representan la operación. La información se mantiene en colecciones mientras
+el programa está abierto y se escribe en archivos CSV al guardar los cambios.
+De este modo, las áreas comparten una misma sesión de trabajo, pero conservan
+modelos y operaciones apropiados para cada tipo de información.
+
+% ============================================================
+% SECCIÓN 2: OBJETIVOS
+% ============================================================
+\section{Objetivos}
+
+\textbf{Objetivo general:} Diseñar e implementar una aplicación Java orientada a
+objetos para administrar las operaciones de una cadena ficticia, con menús de
+consola y persistencia de datos. El usuario debe poder elegir el área que desea
+gestionar, ejecutar operaciones sobre sus registros y conservar los cambios
+para una ejecución posterior.
+
+\textbf{Objetivos específicos: }
+\begin{itemize}[label=\textbullet]
+\item Representar almacenes, productos, vehículos, sucursales y ventas mediante objetos que reúnan los datos y las acciones correspondientes.
+\item Aplicar herencia e interfaces para compartir los datos comunes de los vehículos y distinguir las capacidades de cada tipo.
+\item Permitir que el usuario registre, consulte, modifique o desactive información desde menús específicos para inventario, vehículos y sucursales.
+\item Restringir el acceso al módulo \verbr{ESPECIAS} y ofrecer operaciones para consultar existencias y mantener su historial de ventas.
+\item Separar la interacción con el usuario, las reglas de operación, los modelos y el acceso a archivos para facilitar la comprensión del flujo.
+\item Guardar y recuperar la información de las colecciones mediante archivos CSV.
+\end{itemize}
+
+\newpage
+
+% ============================================================
+% SECCIÓN 3: REQUERIMIENTOS
+% ============================================================
+\section{Requerimientos}
+La Tabla~\ref{tab:req} relaciona las funciones solicitadas con las operaciones
+disponibles en la versión del código revisada. El usuario inicia una operación
+desde el menú principal. El menú de cada área valida la opción elegida y delega
+el trabajo en su administrador correspondiente. Este flujo separa la captura
+de opciones de las acciones sobre los objetos. La columna de estado también
+señala las diferencias detectadas respecto de la consigna, de modo que la
+descripción no atribuya al programa funciones que todavía requieren desarrollo.
+
+\begin{table}[H]
+\centering\small\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{p{0.22\textwidth} X p{0.24\textwidth}}
+\toprule
+\textbf{Área} & \textbf{Requerimiento} & \textbf{Estado observado} \\
+\midrule
+Almacenes & Productos con nombre, descripción, cantidad y peso. También altas, consultas, modificaciones y búsqueda por nombre. & Implementado en modelos y menús. \\
+Vehículos & Alta, consulta, modificación y disponibilidad de vehículos con atributos por tipo. & Implementado. \verbr{SUV} limita asientos a 1--4. \\
+Sucursales & Datos de zona, empleados, superficie e ingresos. También consulta, modificación, suma, orden alfabético y zona única. & Operaciones base y suma implementadas. El orden alfabético y la unicidad no se observan en la lista actual. \\
+ESPECIAS & Acceso con \verbr{FR1NG} y consulta/ajuste de kilogramos. & Implementado en sección restringida. \\
+Ventas & Alta, consulta de más reciente a más antigua, eliminación y total acumulado. & Alta, edición y eliminación física. La lista se ordena ascendentemente y no se identificó una suma acumulada. \\
+Conceptos POO & Colecciones, paquetes, modificadores, herencia, polimorfismo, clase abstracta, interfaces y excepciones. & Evidenciados en el código. \\
+Patrones y archivos & Al menos dos patrones y persistencia en archivos. & \verbr{Facade} y \verbr{Proxy}. Lectura y escritura CSV. \\
+\bottomrule
+\end{tabularx}
+\caption{Cobertura observada de la consigna.}\label{tab:req}
+\end{table}
+
+% ============================================================
+% SECCIÓN 4: ANÁLISIS Y DISEÑO
+% ============================================================
+\section{Análisis y diseño}
+\subsection{Arquitectura}
+El código se organiza por paquetes. \verbr{model} contiene entidades,
+\verbr{cli} presenta menús, \verbr{cli.managers} implementa los flujos de
+interacción, \verbr{application} coordina estado y casos de uso,
+\verbr{persistence} maneja archivos CSV y \verbr{util} contiene lectura y
+validación de entradas. \verbr{application.secret} agrupa la interfaz y los
+componentes de acceso a la sección restringida.
+
+Al iniciar, \verbr{MainMenu} crea la fachada de la aplicación y el proxy de la
+sección secreta, e intenta cargar vehículos, almacenes y sucursales. Después
+presenta las opciones principales y mantiene el ciclo del menú hasta que el
+usuario elige salir. Cuando se selecciona un área, el menú correspondiente
+recibe la colección que debe administrar y solicita a su administrador que
+realice la acción. Por ejemplo, \verbr{BranchesMenu} valida que la opción esté
+dentro del intervalo disponible y luego delega el alta, la modificación, la
+baja lógica, la consulta o el cálculo de ingresos a \verbr{BranchesManager}.
+
+Esta organización permite seguir el recorrido de una operación desde la
+selección en terminal hasta el cambio de estado. Los menús deciden qué acción
+ejecutar. Los administradores solicitan y verifican datos, y los modelos
+conservan los valores de las entidades. La fachada reúne las operaciones de
+carga y guardado para que el menú principal no tenga que gestionar cada archivo
+por separado.
+
+\subsection{Modelo de dominio}
+\verbr{Warehouse} agrupa productos y una dirección. \verbr{Product} guarda
+nombre, descripción, cantidad y peso unitario. Permite calcular el peso
+total y retirar unidades sin exceder existencias. \verbr{Branch} asocia
+dirección, empleados, superficie, ingresos del mes anterior y estado activo.
+\verbr{Address} centraliza ubicación y contacto.
+
+En el área de almacenes, cada almacén administra su propia lista de productos.
+El usuario puede elegir un almacén, revisar sus artículos y solicitar cambios
+de cantidad. La búsqueda por nombre recorre los productos de los almacenes y
+devuelve las coincidencias. Al retirar unidades, el modelo comprueba que la
+operación no reduzca la cantidad por debajo de cero. También calcula el peso
+total multiplicando la cantidad por el peso unitario. La eliminación de un
+producto lo retira de la lista del almacén, y la eliminación de un almacén lo
+retira de la colección principal. En esta versión, estas dos operaciones no
+conservan los objetos como registros inactivos.
+
+\verbr{Vehicle} es abstracta. \verbr{Sprinter}, \verbr{SUV} y \verbr{Truck}
+representan vehículos para empleados, personales y de carga. Implementan,
+respectivamente, contratos de las interfaces \verbr{EmployedVehicle},
+\verbr{PersonalVehicle} y \verbr{TransportVehicle}. Los menús pueden operar con
+referencias del tipo base y aprovechar el polimorfismo. El módulo especial usa
+\verbr{Especia} para existencias y \verbr{Log} para ventas diarias.
+
+Al registrar un vehículo, el usuario selecciona primero su categoría. El
+administrador crea la clase concreta que corresponde y solicita sus atributos
+particulares, además de los datos compartidos definidos en \verbr{Vehicle}.
+Las operaciones de consulta y edición recorren la colección de vehículos y
+trabajan con los objetos seleccionados. Así, una misma lista puede contener
+distintas subclases y la aplicación conserva un punto común para mostrarlas o
+administrarlas. Para el vehículo personal \verbr{SUV}, la captura limita el
+número de asientos al intervalo de uno a cuatro.
+
+En sucursales, el modelo relaciona la dirección con la cantidad de empleados,
+la superficie, el ingreso del mes anterior y el estado activo. Los ingresos
+aceptan valores negativos para representar pérdidas. El sistema permite
+consultar una sucursal por identificador, mostrar las activas, reemplazar sus
+datos y sumar los ingresos de las sucursales activas. La lista actual no aplica
+un orden alfabético ni comprueba que la zona sea única. Por ello, estos dos
+requisitos permanecen pendientes.
+
+% ============================================================
+% SECCIÓN 5: CONCEPTOS DE PROGRAMACIÓN ORIENTADA A OBJETOS
+% ============================================================
+\section{Conceptos de programación orientada a objetos}
+
+\subsection{Encapsulamiento}
+Los atributos de las entidades son privados y se accede a ellos mediante métodos.
+Las operaciones del dominio mantienen reglas locales. Por ejemplo, el retiro de
+producto comprueba que la existencia no resulte negativa. En la práctica, esto
+significa que los menús no modifican directamente los campos internos de un
+producto: solicitan la operación correspondiente al objeto. De manera similar,
+la sucursal expone métodos para consultar o actualizar sus datos, mientras que
+el almacén ofrece acciones para agregar, retirar o desactivar productos. Esta
+separación concentra las comprobaciones junto al estado que protegen.
+
+\subsection{Herencia, abstracción y polimorfismo}
+La clase abstracta \verbr{Vehicle} concentra datos comunes. Sus subclases añaden
+atributos y comportamientos propios. Las interfaces separan capacidades y
+permiten programar respecto de contratos. Por ejemplo, el vehículo personal
+añade información de asientos, costo y velocidad, mientras que el vehículo de
+carga contiene su capacidad y permiso fronterizo. El alta decide qué subclase
+instanciar según la selección del usuario. Una vez creada, la colección la
+almacena como \verbr{Vehicle}. Las operaciones compartidas pueden recorrer esa
+colección sin necesitar una lista distinta para cada categoría, y los
+comportamientos particulares quedan definidos en cada implementación.
+
+\subsection{Interfaces y colecciones}
+Las interfaces de vehículos describen funciones específicas. Las colecciones
+\verbr{List} mantienen vehículos, almacenes, sucursales, productos y registros
+durante la sesión, y permiten recorrerlos para buscar, listar y calcular sumas.
+Por ejemplo, el menú de sucursales entrega la lista de sucursales al
+administrador, que recorre sus elementos para localizar un identificador o
+acumular los ingresos activos. La lista de almacenes se usa de forma similar
+para presentar opciones y buscar productos. La interfaz \verbr{List} expresa
+las operaciones que necesitan estas funciones sin obligar a que el resto del
+programa dependa de una única implementación concreta de lista.
+
+\subsection{Excepciones y validación}
+\verbr{util.Reader} centraliza lectura de cadenas, números, fechas y
+confirmaciones. La carga y el guardado declaran y propagan \verbr{IOException}.
+Cuando el usuario escribe una opción, cantidad, fecha o confirmación, los
+menús utilizan este lector para obtener el tipo de dato esperado y volver a
+solicitarlo si no cumple las validaciones disponibles. Para archivos, las
+operaciones de lectura y escritura pueden producir \verbr{IOException}. El
+menú principal captura esa excepción e informa que no fue posible cargar o
+guardar los datos. El análisis de CSV malformados y la cobertura de todas las
+rutas de error requieren una revisión adicional.
+
+% ============================================================
+% SECCIÓN 6: PATRONES DE DISEÑO
+% ============================================================
+\section{Patrones de diseño}
+
+\subsection{Facade}
+\verbr{ApplicationFacade} unifica la carga y el guardado. Al inicio carga
+vehículos, almacenes y sucursales. También coordina las escrituras de vehículos,
+almacenes, productos, inventario, direcciones y sucursales. Así, el menú
+principal no necesita llamar directamente a cada operación de archivo. La
+fachada mantiene las colecciones principales durante la sesión y ofrece
+operaciones que agrupan el trabajo de persistencia. Al salir, el menú le pide
+guardar el estado: la fachada escribe los distintos CSV en el orden necesario
+para conservar los vínculos entre almacenes y productos, y entre sucursales y
+direcciones. También coordina la carga de vehículos, almacenes y sucursales al
+comenzar la aplicación.
+
+\newpage
+
+\subsection{Proxy}
+\verbr{SecretSection} define la operación de apertura,
+\verbr{SecretSectionService} realiza el servicio y \verbr{SecretSectionProxy}
+controla el acceso antes de delegar. Cuando el usuario escribe el código
+especial en el menú principal, el proxy solicita dos validaciones correctas de
+\verbr{FR1NG}. Si ambas coinciden, delega la apertura al servicio real. Si
+alguna falla, deniega el acceso y el menú especial no se muestra. El servicio
+carga los datos de \verbr{ESPECIAS} mediante la fachada justo antes de abrir el menú.
+La fachada registra si esa carga ya ocurrió para evitar leerlos repetidamente
+en la misma ejecución, y los guarda al salir solo cuando fueron cargados.
+
+% ============================================================
+% SECCIÓN 7: PERSISTENCIA
+% ============================================================
+\section{Persistencia}
+Los archivos CSV de \verbr{src/persistence} almacenan vehículos, almacenes,
+productos, inventario, direcciones, sucursales, existencias de \verbr{ESPECIAS} y ventas.
+\verbr{FileReader} reconstruye las colecciones y \verbr{FileWriter} escribe el
+estado. \verbr{inventory.csv} relaciona almacenes y productos por
+identificadores. \verbr{branches.csv} asocia sucursales con direcciones mediante
+\verbr{address_id}.
+
+Durante la lectura, \verbr{FileReader} obtiene las líneas de cada archivo y
+separa sus campos usando la coma como delimitador. Después convierte los
+valores a los tipos que requieren los modelos, por ejemplo cantidades a
+enteros, superficies e ingresos a números decimales y estados a valores
+booleanos. La implementación actual no usa un lector CSV con soporte para
+campos entrecomillados, por lo que una coma dentro de un nombre, una descripción
+o una dirección puede desplazar las columnas y provocar errores. Tampoco se
+valida cada fila antes de convertir sus campos, por lo que archivos incompletos
+o con valores no numéricos pueden interrumpir la carga. Para formar las
+relaciones, primero recupera direcciones y
+después las asocia con sucursales. También enlaza los productos con sus
+almacenes mediante los identificadores guardados en el inventario. Durante el
+guardado, \verbr{FileWriter} serializa los objetos actuales en las columnas
+correspondientes. Así, la colección en memoria funciona como el estado de
+trabajo y los CSV como su representación persistente.
+
+Los vehículos restauran su identificador desde el archivo. Los identificadores
+de almacenes y sucursales dependen del orden de reconstrucción y los productos
+se identifican a partir de nombre y descripción. La conservación de referencias,
+la recarga tras reiniciar y el tratamiento de filas inválidas deben comprobarse.
+El directorio actual no contiene un archivo genérico \verbr{data.csv}. Los
+identificadores de los productos se vuelven a calcular a partir de su nombre y
+descripción, por lo que las relaciones de inventario dependen de que el
+identificador calculado coincida con el que aparece en los archivos.
+
+La separación entre archivos evita repetir en una sola tabla datos de distinta
+naturaleza: por ejemplo, \verbr{addresses.csv} conserva direcciones, mientras
+\verbr{branches.csv} guarda los datos propios de cada sucursal y su referencia
+a una dirección. Del mismo modo, almacenes, productos e inventario se escriben
+por separado para reconstruir la relación entre cada producto y su almacén.
+Como la aplicación sobrescribe los CSV al guardar, la consistencia de los
+identificadores y del orden de lectura es necesaria para recuperar el mismo
+estado en el siguiente inicio. Esa recuperación integral y la reacción ante
+filas inválidas deben verificarse con ejecuciones controladas.
+
+% ============================================================
+% SECCIÓN 8: OPERACIÓN DEL PROGRAMA
+% ============================================================
+\section{Operación del programa}
+La aplicación se ejecuta en terminal desde la clase principal. El menú conduce a
+almacenes, vehículos y sucursales. El código de acceso abre el módulo \verbr{ESPECIAS},
+donde se consulta el inventario, se registran movimientos y se administra el
+historial diario. Al salir, la fachada guarda los datos principales y los
+secretos que hayan sido cargados.
+
+El flujo comienza cuando \verbr{MainMenu} carga los datos generales y muestra
+las opciones del sistema. El usuario selecciona una sección escribiendo su
+número. El lector valida la entrada y el menú abre el submenú correspondiente.
+En almacenes puede consultar los almacenes disponibles, elegir uno para
+administrar sus productos, registrar otro almacén, eliminar un almacén o buscar
+un producto por nombre. En vehículos puede crear, consultar, editar o eliminar
+registros de la colección. En sucursales puede registrar y modificar
+información, consultar una sucursal,
+mostrar las activas o calcular la suma de sus ingresos.
+
+La opción especial se activa al escribir la palabra de acceso en el menú
+principal. Tras superar las dos comprobaciones, el menú secreto ofrece revisar
+los kilogramos existentes, registrar entradas o salidas, fijar una cantidad y
+administrar los registros diarios. Los retiros de \verbr{ESPECIAS} comprueban
+que no se solicite más cantidad de la disponible. Los registros de venta
+admiten fecha y ganancia o pérdida, y las acciones de edición y eliminación se
+realizan al buscar una fecha. Después de registrar una venta o modificar su
+fecha, el administrador ordena la lista de la fecha más antigua a la más
+reciente. Para localizar una venta por fecha, emplea búsqueda binaria, que
+requiere que la lista esté ordenada. Al cargar el archivo de ventas, el lector
+reconstruye las filas en el orden encontrado y no aplica una ordenación
+adicional, por lo que la búsqueda presupone que el CSV ya conserva el orden.
+Al eliminar una venta, el objeto se retira de la lista. La consulta recorre el
+orden ascendente actual, por lo que no satisface el requisito de mostrar primero
+las fechas recientes. El alta tampoco impide registrar dos ventas con la misma
+fecha y no se identificó una operación para sumar las ganancias acumuladas.
+
+Al elegir salir, \verbr{MainMenu} solicita a la fachada guardar los archivos
+generales y, si el usuario abrió el módulo especial durante la sesión, guardar
+también sus datos. Si ocurre un error de entrada/salida, se muestra un mensaje
+en la terminal. De esta manera, el recorrido normal termina con la persistencia
+de los cambios realizados durante la sesión.
+
+\newpage
+
+% ============================================================
+% SECCIÓN 9: CONCLUSIONES
+% ============================================================
+\section{Conclusiones}
+
+\textbf{Sian Benavides Cantero}
+
+El desarrollo permitió aplicar la descomposición de un problema en clases y
+responsabilidades. En el sistema, los menús solicitan información, los
+administradores conducen cada operación y los modelos conservan los datos de
+almacenes, productos, vehículos y sucursales. El encapsulamiento mostró cómo
+proteger el estado y las reglas de las entidades, mientras que la integración
+evidenció la importancia de definir contratos entre módulos.
+
+\textbf{Ayax R. González Sánchez}
+
+El proyecto permitió practicar herencia, abstracción e interfaces mediante la
+jerarquía de vehículos. Al escoger una categoría, el sistema crea el tipo de
+vehículo correspondiente, conserva sus atributos particulares y permite
+administrarlo desde la colección común. También mostró que las reglas del
+dominio deben validarse junto con los datos y que conviene revisar el
+comportamiento frente a cada requisito antes de entregar.
+
+\textbf{Rafael Soto López}
+
+La integración de menús, colecciones y persistencia permitió observar cómo
+\verbr{Facade} reúne las operaciones de carga y guardado y cómo \verbr{Proxy}
+intercepta el intento de entrada al módulo especial para validar la palabra de
+acceso antes de delegarlo. El trabajo destacó además la necesidad de probar la
+recuperación de datos entre ejecuciones y mantener alineados el código, el UML
+y el reporte.
+
+\end{document}
